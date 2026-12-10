@@ -75,6 +75,9 @@ getVehicleSeats(vehicleEId)
  *
  * The one default not read from the type/tier is a mob's `riderOffset`, which comes from its ride height.
  *
+ * A vehicle whose definition gives it settings over its type/tier (e.g. the Monster Truck's driving icon, the
+ * Amphibious Buggy's handling on water) is spawned with them as overrides, so they read as overridden here.
+ *
  * A per-block setting (e.g. `"IceCanAutoStep"`) is `undefined` when that block is unlisted, which means
  * the block does not change the setting rather than that the setting is off.
  *
@@ -94,6 +97,9 @@ getVehicleSetting(vehicleEId, setting, returnDefaultIfNotOverridden)
  * `setVehicleSetting(boatId, "IceCanAutoStep", true)`. That is stored as an entry of the matching
  * `<setting>ByBlock` record, which the physics tick reads as a precomputed block lookup.
  *
+ * An object setting such as `steering` is replaced whole, including one the vehicle's definition gave it: to change
+ * one field, spread the current value, e.g. `{ ...getVehicleSetting(eId, "steering"), turnRate: 3 }`.
+ *
  * The rider's body is at most 25 blocks wide and 90 tall: a larger `width` or `height` acts as that.
  *
  * @param {EntityId} vehicleEId
@@ -105,6 +111,7 @@ setVehicleSetting(vehicleEId, setting, value)
 
 /**
  * Try to spawn a rideable vehicle, which players can mount with an alt action.
+ * A player breaking it removes it without giving them an item: only a vehicle placed from an item gives that item back.
  * There is a limit to the number of mesh entities with physics that can be created.
  * WARNING: Either the "onPlayerAttemptSpawnVehicle" or the "onWorldAttemptSpawnVehicle" game callback will be called
  * depending on whether "spawnerId" is provided. Calling this function inside those callbacks risks infinite recursion.
@@ -114,7 +121,7 @@ setVehicleSetting(vehicleEId, setting, value)
  * @param {number} y
  * @param {number} z
  * @param {VehicleSpawnOpts} [opts] - Includes:
- * - spawnerId The ID of the player who spawned the vehicle. The vehicle faces away from them.
+ * - spawnerId The ID of the player who spawned the vehicle (a player's id only, not a mob's). The vehicle faces away from them.
  * @returns {EntityId | null} - null if the vehicle could not be spawned, otherwise the entity ID of the vehicle.
  */
 attemptSpawnVehicle(vehicleType, x, y, z, opts)
@@ -141,14 +148,15 @@ Objects placed in the world, which a player walks up to and climbs into. Use `at
 | `Obsidian Boat` | `BOAT` / `OBSIDIAN` | `Water`, `Lava` | 1.2 | `splash1` |
 | `Speedboat` | `BOAT` / `SPEED` | `Water` | 1.2 | `splash1` |
 | `Hovercraft` | `HOVERCRAFT` | `solidBlocksOrFluid` | 4 | depends on the block it is put on |
-| `Yellow Kart`, `White Kart`, `Red Kart`, `Purple Kart`, `Pink Kart`, `Orange Kart`, `Magenta Kart`, `Lime Kart`, `Light Gray Kart`, `Light Blue Kart`, `Green Kart`, `Gray Kart`, `Cyan Kart`, `Brown Kart`, `Blue Kart`, `Black Kart` | `CAR` / `KART` | `solidBlocks` | 4 | depends on the block it is put on |
-| `Off Roader` | `CAR` / `OFF_ROADER` | `solidBlocks` | 4 | depends on the block it is put on |
+| `Yellow Kart`, `White Kart`, `Red Kart`, `Purple Kart`, `Pink Kart`, `Orange Kart`, `Magenta Kart`, `Lime Kart`, `Light Gray Kart`, `Light Blue Kart`, `Green Kart`, `Gray Kart`, `Cyan Kart`, `Brown Kart`, `Blue Kart`, `Black Kart`, `F1 Racer`, `Motorcycle` | `CAR` / `KART` | `solidBlocks` | 4 | depends on the block it is put on |
+| `Off Roader`, `Monster Truck` | `CAR` / `OFF_ROADER` | `solidBlocks` | 4 | depends on the block it is put on |
 | `Gold Mining Drill` | `CAR` / `GOLD_MINING_DRILL` | `solidBlocks` | 4 | depends on the block it is put on |
 | `Iron Mining Drill` | `CAR` / `IRON_MINING_DRILL` | `solidBlocks` | 4 | depends on the block it is put on |
 | `Diamond Mining Drill` | `CAR` / `DIAMOND_MINING_DRILL` | `solidBlocks` | 4 | depends on the block it is put on |
 | `Moonstone Mining Drill` | `CAR` / `MOONSTONE_MINING_DRILL` | `solidBlocks` | 4 | depends on the block it is put on |
-| `Armored Car` | `CAR` / `ARMORED_CAR` | `solidBlocks` | 4 | depends on the block it is put on |
-| `Light Blue Car` | `CAR` / `CAR` | `solidBlocks` | 4 | depends on the block it is put on |
+| `Armored Car`, `Truck` | `CAR` / `ARMORED_CAR` | `solidBlocks` | 4 | depends on the block it is put on |
+| `Light Blue Car`, `City Mini`, `Muscle Car`, `Police Car` | `CAR` / `CAR` | `solidBlocks` | 4 | depends on the block it is put on |
+| `Amphibious Buggy` | `CAR` / `OFF_ROADER` | `solidBlocksOrFluid` | 4 | depends on the block it is put on |
 
 ### Consumable Vehicles
 

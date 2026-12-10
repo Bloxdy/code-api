@@ -751,11 +751,13 @@ How long, in whole milliseconds (0 to 60000), an ez bridging block takes to grow
 
 **Default:** `true`
 
-Assisted towering: a player standing still, or in the air with no movement or jump input, can
+Assisted towering: a player with no movement input can place a block on the one beneath them - into
 
- place a block on the one beneath them - into their own feet - where it grows for `ezToweringGrowMs`
+ their own feet. Depending on the player's version of the feature, it either grows there for
 
- and then lifts them onto it. Only blocks ez bridging can place can be towered with.
+ `ezToweringGrowMs` and then lifts them onto it, or they jump and it is placed beneath them as their
+
+ feet clear it. Only blocks ez bridging can place can be towered with.
 
  
 
@@ -769,9 +771,9 @@ Assisted towering: a player standing still, or in the air with no movement or ju
 
 How long, in whole milliseconds (0 to 60000), an ez towering block takes to grow before it becomes
 
- solid. 0 places it instantly. Applies in creative too when set. Null uses the default: 900ms, or
+ solid, for players whose ez towering grows the block. 0 places it instantly. Applies in creative too
 
- instant in creative.
+ when set. Null uses the default: 900ms, or instant in creative.
 
  
 
@@ -795,7 +797,7 @@ Whether to deal damage to the player when they fall
 
 **Default:** `false`
 
-Whether a block the player breaks becomes Water when water touches it from the side or above, rather than Air.
+Whether a block the player breaks fills with flowing water when Water touches it from the side or above, rather than Air. The fill is no source: it drains once no Water touches it. With fluidFlow on, still Water fills it beside still Water, and the fill beside only flowing water.
 
  
 
@@ -901,7 +903,7 @@ Takes over the player's camera. `mode` picks the kind of camera:
 
  - `"fixed"`: stands at `position`, looking at `lookAt` (a position or entity id, the player if left out) or along `lookDirection`.
 
- - `"follow"`: moves with `target` (the player if left out), `offset` blocks away; `offsetSpace: "target"` turns the offset with the target, +z ahead of it. Good for top-down, side-on and chase cameras. Set `avoidTerrain: true` to move in rather than go through terrain between the camera and the target.
+ - `"follow"`: moves with `target` (the player if left out), `offset` blocks away (0 if left out); `offsetSpace: "target"` turns the offset with the target, +z ahead of it. Good for top-down, side-on and chase cameras. Set `avoidTerrain: true` to move in rather than go through terrain between the camera and the target. `anchor: "eye"` puts the offset from the target's eye rather than their feet, and looks where they look unless `lookAt` or `lookDirection` is set: watch another player through their eyes, their body hidden while the camera is inside it.
 
  - `"path"`: flies through `keyframes`, each with a `timeMs` and a `position`, and optionally `lookAt`, `lookDirection`, `fov` and `easing`. It stays on the last keyframe at the end, or set `loop: true` to go round again.
 
@@ -938,6 +940,8 @@ Takes over the player's camera. `mode` picks the kind of camera:
  })
  // Spectate another player from behind
  api.setClientOption(playerId, "gameCamera", { mode: "follow", target: otherPlayerId, offset: [0, 3, -6], offsetSpace: "target", avoidTerrain: true })
+ // ...or through their eyes
+ api.setClientOption(playerId, "gameCamera", { mode: "follow", target: otherPlayerId, anchor: "eye" })
  // Keep every player in view from above, easing out as they spread apart (up to 64 targets)
  api.setClientOption(playerId, "gameCamera", { mode: "frame", targets: api.getPlayerIds().slice(0, 64), viewElevation: 60 })
  // Back to the player's own camera, gliding there over half a second
@@ -1696,6 +1700,39 @@ Not recommended to use anything other than "default" as client FPS can drop whil
 **Default:** `null`
 
 Sky light colour override - hex string e.g. #ffffff.
+
+ 
+
+
+
+## spectatingPlayer
+
+**Type:** `string`
+
+**Default:** `null`
+
+Spectates another player: the camera follows them from behind, and the HUD shows theirs (health, effects, hits,
+
+ objective arrows, middle-screen bar, progress bar, game text, and their hotbar and inventory as a view only) under a
+
+ "Spectating" banner. While spectating, the player can't use, place, craft with or drop items. Set it back to null to
+
+ give the player their own HUD and camera back (the camera only if you haven't set `gameCamera` since). For another
+
+ view, set `gameCamera` with it (in the same `setClientOptions` call) or after it, each time it changes:
+
+ `{ mode: "follow", target: otherPlayerId, anchor: "eye" }` watches through their eyes. It goes back to null by itself
+
+ when the spectated player leaves. The player's own id, or any id while a session game's spectator camera has the
+
+ player, leaves it as it was, without `onClientOptionUpdated`. The player only sees what is near their own body, so
+
+ keep them near the player they spectate (the spectated player is always shown).
+
+ ```js
+ // Watch the player who is winning; null to stop
+ api.setClientOption(playerId, "spectatingPlayer", leaderId)
+ ```
 
  
 

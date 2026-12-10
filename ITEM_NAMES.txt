@@ -1,4 +1,4 @@
-# Item Names (1532 items)
+# Item Names (1571 items)
 
 Wood Pickaxe
 Stone Pickaxe
@@ -1187,6 +1187,13 @@ Lucky Bomb
 Unlucky Bomb
 Swap Orb
 Golden Lucky Clover
+Demolition Sticky Bomb Launcher
+Demolition Impact Grenade Launcher
+Demolition Sticky Charge Launcher
+Demolition Cluster Bomb Launcher
+Demolition Rocket Launcher
+Still Water Bucket
+Still Lava Bucket
 Amethite
 Amethite Fragment
 Amethite Pickaxe
@@ -1532,3 +1539,35 @@ Nova Multitool
 Pocket Terminal
 Comet Beacon
 Nova Wrench
+INTERNAL_MESH_Dash Off Roader Silhouette
+INTERNAL_MESH_Dash Hovercraft Silhouette
+INTERNAL_MESH_Dash Armored Car Silhouette
+INTERNAL_MESH_Dash Motorcycle Silhouette
+INTERNAL_MESH_Dash Muscle Car Silhouette
+INTERNAL_MESH_Dash Truck Silhouette
+INTERNAL_MESH_Dash Monster Truck Silhouette
+INTERNAL_MESH_Dash F1 Racer Silhouette
+INTERNAL_MESH_Dash Police Interceptor Silhouette
+INTERNAL_MESH_Dash Amphibious Buggy Silhouette
+INTERNAL_MESH_Dash City Mini Silhouette
+INTERNAL_MESH_Dash Driver 0
+INTERNAL_MESH_Dash Driver 1
+INTERNAL_MESH_Dash Driver 2
+INTERNAL_MESH_Dash Driver 3
+INTERNAL_MESH_Dash Driver 4
+City Mini
+INTERNAL_MESH_City Mini
+Muscle Car
+INTERNAL_MESH_Muscle Car
+Police Car
+INTERNAL_MESH_Police Car
+F1 Racer
+INTERNAL_MESH_F1 Racer
+Truck
+INTERNAL_MESH_Truck
+Monster Truck
+INTERNAL_MESH_Monster Truck
+Amphibious Buggy
+INTERNAL_MESH_Amphibious Buggy
+Motorcycle
+INTERNAL_MESH_Motorcycle

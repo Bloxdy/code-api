@@ -2,6 +2,9 @@
 
 Here you can discover the latest changes to the API.
 
+### 24th November 2026
+- A `"follow"` [`gameCamera`](#clientOptions-gameCamera) takes `anchor: "eye"`, to watch another player through their eyes: it sits at their eye and looks where they look, their body hidden, e.g. `{ mode: "follow", target: otherPlayerId, anchor: "eye" }`. Its `offset` is now optional, 0 if left out.
+
 ### 17th November 2026
 - Added the [`highlightedHotbarSlots`](#clientOptions-highlightedHotbarSlots) client option, to make hotbar slots pulse and show a player which item to use, e.g. `api.setClientOption(playerId, "highlightedHotbarSlots", [0])`. Set it to `[]` to stop.
 - A player who joins while an ad plays now enters the world only once the ad ends, so nothing can hurt them while they can't play. Turn this off in a round-based game with [`api.setJoinsWaitForAds(false)`](#apiReference-setJoinsWaitForAds), so a party's players are all in the lobby when a round starts. Games using the `@plugins/sessionBasedGame` plugin do this already.

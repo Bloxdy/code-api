@@ -20,9 +20,9 @@ onWorldSpawnVehicle onVehicleDespawned onEntityDeleted onPlayerAttack
 onPlayerDamagingOtherPlayer onPlayerDamagingMob onMobDamagingPlayer
 onMobDamagingOtherMob onAttemptKillPlayer onPlayerKilledOtherPlayer
 onMobKilledPlayer onPlayerKilledMob onMobKilledOtherMob onPlayerPotionEffect
-onPlayerDamagingMeshEntity onPlayerBreakMeshEntity onPlayerUsedThrowable
-onPlayerThrowableHitTerrain onTouchscreenActionButton onTaskClaimed
-onChunkLoaded onPlayerRequestChunk onItemDropCreated
+onPlayerReceivingKnockback onPlayerDamagingMeshEntity onPlayerBreakMeshEntity
+onPlayerUsedThrowable onPlayerThrowableHitTerrain onTouchscreenActionButton
+onTaskClaimed onChunkLoaded onPlayerRequestChunk onItemDropCreated
 onPlayerStartChargingItem onPlayerFinishChargingItem onPlayerAttemptFish
 onPlayerSucceededFishCatch onPlayerFailedFishCatch onPlayerFinishQTE
 onPlayerToggledShopMenu onPlayerPlayedEmote onPlayerEnteredVehicle
@@ -722,7 +722,7 @@ Called after a player successfully buys a shop item
 
 
 ## onPlayerBreakMeshEntity
-Called when a player breaks a mesh entity
+Called when a player breaks a mesh entity, only one the player's canAttack setting allows
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -805,7 +805,7 @@ CustomTextStyling[] prefixContent is expected, e.g. [["prefix"]] or [[{ str: "pr
 
 World code is not permitted to specify chatContent, it will be ignored.
 
-A message world code sends while handling the chat that shows the player's name and their message, e.g. "Bob: hi" or "hi there - Bob", counts as their chat: players who ignore them don't get it, and others can report it. Text of two or more words and 8+ characters can sit anywhere in it; shorter text must end it, straight after the name.
+A message world code sends while handling the chat that shows the player's name and their message, e.g. "Bob: hi" or "hi there - Bob", counts as their chat: players who ignore them don't get it, and others can report it as their chat or as the game's message. Text of two or more words and 8+ characters can sit anywhere in it; shorter text must end it, straight after the name.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -898,7 +898,7 @@ Called when a player crafts an item
 
 
 ## onPlayerDamagingMeshEntity
-Called when a player is damaging a mesh entity
+Called when a player is damaging a mesh entity. A melee hit only counts on one the player's canAttack setting allows
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -990,6 +990,12 @@ Called when a player drops an item
 Return "preventDrop" to prevent the player from dropping the item at all.
 
 Return "allowButNoDroppedItemCreated" to allow discarding items without dropping them.
+
+If api.setItemSlot, here or in onItemDropCreated for this drop, leaves the dropping player's slot at fromIdx holding something other than it held when the drop began, the slot stays as you set it and the dropped item is not removed from it.
+
+If that slot ends up holding what it held when the drop began, or you only set another slot or another player's slot, the dropped item is still removed from it.
+
+With "allowButNoDroppedItemCreated", any api.setItemSlot on that slot leaves it as you set it.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -1412,6 +1418,30 @@ Called when a player presses a custom button
 | playerId | `PlayerId` | The id of the player pressing the button |
 | buttonId | `string` | The id of the button pressed |
 
+
+
+
+
+
+
+
+## onPlayerReceivingKnockback
+Called before a player takes knockback from a lifeform's hit (withItem: the held item or throwable) or from an Arrow of Knockback's effect
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| attackingId | `string` |  |
+| knockedPlayer | `string` |  |
+| withItem | `string` |  |
+
+
+### Returns:
+`number \| void`
+
+
+
+A multiplier for that knockback; anything but a finite number of 0 or more leaves it unchanged
 
 
 
@@ -1946,7 +1976,7 @@ Called when a vehicle is spawned by the world
 
 
 ## playerCommand
-Called when a player sends a command
+Called when a player sends a command, except staff in admin mode, whose commands world code never sees
 
 Return true when the command was handled. Return nothing for any other: any value, false too, stops the game's own commands (e.g. /spawn) running.
 

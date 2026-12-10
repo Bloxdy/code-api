@@ -1,4 +1,4 @@
-# Block Names (1533 blocks)
+# Block Names (1590 blocks)
 #
 # Each block name listed below is the ROOT block - use it exactly as shown (no suffix).
 # Some blocks also have meta variants, indicated by codes in brackets.
@@ -1560,3 +1560,60 @@ INTERNAL_MESH_Yellow Directional Arrow
 INTERNAL_MESH_Orange Directional Arrow
 INTERNAL_MESH_Magenta Directional Arrow
 INTERNAL_MESH_Red Directional Arrow
+Placed Water
+Placed Lava
+Red Present
+Green Present
+Blue Present
+Yellow Present
+Dash Road 12
+Dash Lane Line 12
+Dash Road 14
+Dash Lane Line 14
+Dash Road 16
+Dash Lane Line 16
+Dash Road 18
+Dash Lane Line 18
+Dash Road 20
+Dash Lane Line 20
+Dash Road 22
+Dash Lane Line 22
+Dash Road 24
+Dash Lane Line 24
+Dash Road 26
+Dash Lane Line 26
+Dash Road 28
+Dash Lane Line 28
+Dash Road 30
+Dash Lane Line 30
+Dash Centre Line 12
+Dash Centre Line 14
+Dash Centre Line 16
+Dash Centre Line 18
+Dash Centre Line 20
+Dash Centre Line 22
+Dash Centre Line 24
+Dash Centre Line 26
+Dash Centre Line 28
+Dash Centre Line 30
+Dash Road 32
+Dash Lane Line 32
+Dash Centre Line 32
+Dash Road 34
+Dash Lane Line 34
+Dash Centre Line 34
+Dash Road 36
+Dash Lane Line 36
+Dash Centre Line 36
+Dash Road 38
+Dash Lane Line 38
+Dash Centre Line 38
+Dash Road 40
+Dash Lane Line 40
+Dash Centre Line 40
+Dash Road 42
+Dash Lane Line 42
+Dash Centre Line 42
+Dash Road 44
+Dash Lane Line 44
+Dash Centre Line 44

@@ -11,7 +11,9 @@ These are the strings you can give to functions that take a particle effect `tex
 `generic_2`
 `glint`
 `heart`
+`pixel_puff_6`
 `scary_face`
+`snowflake`
 `soul_0`
 `square_particle`
 `z-particle`

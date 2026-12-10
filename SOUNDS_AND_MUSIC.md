@@ -26,7 +26,7 @@ api.broadcastSound(soundName, volume, rate, posSettings?, exceptPlayerId?)
 
 **Tip:** If you want a random similar sound, remove the number suffix from the sound name (e.g., use `"grass"` instead of `"grass1"`).
 
-### Available Sounds (443 total)
+### Available Sounds (463 total)
 
 #### ambient
 `lavaFlow`
@@ -98,8 +98,6 @@ api.broadcastSound(soundName, volume, rate, posSettings?, exceptPlayerId?)
 `pulseFromTheDark`
 
 `suspenseRiser`
-
-`thunderRain`
 
 `zapAccent1`
 
@@ -420,6 +418,46 @@ api.broadcastSound(soundName, volume, rate, posSettings?, exceptPlayerId?)
 `submachine_shot_09`
 
 `submachine_tail_only_shot_01`
+
+
+ 
+
+#### liquid
+`lavaEnter`
+
+`lavaExit`
+
+`lavaNear`
+
+`lavaPop1`
+
+`lavaPop2`
+
+`lavaPop3`
+
+`waterBubble1`
+
+`waterBubble2`
+
+`waterBubble3`
+
+`waterDive`
+
+`waterEnter1`
+
+`waterEnter2`
+
+`waterMove`
+
+`waterSwim1`
+
+`waterSwim2`
+
+`waterSwim3`
+
+`waterSwim4`
+
+`waterUnder`
 
 
  
@@ -1118,6 +1156,16 @@ api.broadcastSound(soundName, volume, rate, posSettings?, exceptPlayerId?)
 `parkBirds`
 
 `shopDoorbell`
+
+
+ 
+
+#### weather
+`rainLoop`
+
+`rainOnRoofLoop`
+
+`thunderRain`
 
 
 ---

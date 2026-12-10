@@ -78,6 +78,7 @@ type LeaderboardOpts = {
     autoRotate?: boolean
     lineToEId?: EntityId // EntityId to connect to using a line
     leaderboard: string
+    window?: LeaderboardWindow // Which board it ranks. Defaults to allTime.
     title?: string
     scoreLabel?: string
     size?: number // Uniform scale of the 2.5 by 3.75 block board. Defaults to 1.

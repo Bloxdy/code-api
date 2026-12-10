@@ -147,7 +147,11 @@ enum WalkThroughType {
 }
 
 type WorldBlockChangedInfo = {
-    cause: "Paintball" | "FloorCreator" | "Sapling" | "StemFruit" | "MeltingIce" | "Explosion" | "AutoShape" | null
+    cause: "Paintball" | "FloorCreator" | "Sapling" | "StemFruit" | "MeltingIce" | "Explosion" | "AutoShape" | "FluidFlow" | null
+    /** Cause FluidFlow: the cell the fluid flows in from, so a claim can let its own water flow within it */
+    flowFrom?: [number, number, number]
+    /** Cause StemFruit or Sapling: the stem or sapling growing the block, so a claim lets what grows inside it grow within it */
+    growFrom?: [number, number, number]
 }
 
 type DamageInfo = {
@@ -208,10 +212,21 @@ type ShopItem = {
     sortPriority?: number // Descending, bigger number means closer to the top
     hidden?: boolean
     smp?: SmpShopItemMeta // Set by the SMP marketplace plugin only, for its own shop screens
+    loadout?: LoadoutShopItemMeta // Set by Cube Warfare only, for its loadout screen
+    bedwars?: BedwarsShopItemMeta // Set by classic Bedwars only, for its shop skin
+    // Set by Bloxd games only, on an item whose button offers HyperRank: what the item shows instead where the player's page
+    // can't sell it (CrazyGames, an app without store billing), such as greyed with no offer, or `hidden` for an item that
+    // is only the offer (not drawn; its category's tab and the shop button still count it, so never put one alone in a category)
+    ifHyperRankUnsold?: Pick<ShopItem, "canBuy" | "buyButtonText" | "customTitle" | "description" | "hidden">
 }
 
 type ShopItemUserInput =
-    | { type: "text"; placeholderText?: string; wordCharsOnly?: boolean; initialValue?: string } // wordCharsOnly defaults to false. If true, only allows \w character (alphanumeric and _). initialValue always takes precedence as the text input value when set.
+    | {
+            type: "text"
+            placeholderText?: string
+            wordCharsOnly?: boolean // Defaults to false. If true, only allows \w character (alphanumeric and _).
+            initialValue?: string // Always takes precedence as the text input value when set.
+      }
     | { type: "number"; placeholderText?: string; initialValue?: string }
     | {
             type: "dropdown"
@@ -231,6 +246,8 @@ type ShopCategoryConfig = Partial<{
     sortPriority: number
     description: string | CustomTextStyling
     smp: SmpShopCategoryKind // Set by the SMP marketplace plugin with its dedicatedUi option only: clients draw this category's body with the marketplace's own screens
+    loadout: LoadoutShopCategory // Set by Cube Warfare only: clients draw its loadout categories as one loadout screen
+    bedwars: BedwarsShopCategory // Set by classic Bedwars only: clients draw a shop holding any as its icon tabs and tiles, others as tabs after them
 }>
 
 type MobSpawnOpts<TMobType extends MobType> = Partial<{
@@ -329,6 +346,7 @@ type KeyframeSchema = {
     timeFraction: number
     rotation?: LerpPointSchema // Rotations are assumed to be in radians.
     position?: LerpPointSchema // Position offsets in mesh-local units; (0, 0, 0) means the node's rest pose.
+    scale?: LerpPointSchema // Multipliers of the node's own scale, clamped to -16..16; (1, 1, 1) leaves it as it is.
 }
 
 /**
@@ -376,19 +394,22 @@ type BlockbenchBonesAnimationSchema = Record<NodeName, BlockbenchBoneAnimationSc
 type BlockbenchBoneAnimationSchema = {
     rotation?: BlockbenchAnimationTimelineSchema // Blockbench rotations are in degrees.
     position?: BlockbenchAnimationTimelineSchema // Blockbench position offsets in mesh-local units; rest pose is (0, 0, 0).
+    // Multipliers of the node's own scale, clamped to -16..16; (1, 1, 1) leaves it as it is. A number scales every axis
+    // alike, as Blockbench writes a uniform scale.
+    scale?: BlockbenchAnimationTimelineSchema<Point | number>
 }
 
-type BlockbenchAnimationTimelineSchema = Point | Record<TimestampString, BlockbenchAnimationFrameSchema>
+type BlockbenchAnimationTimelineSchema<P = Point> = P | Record<TimestampString, BlockbenchAnimationFrameSchema<P>>
 
 /**
  * "pre" and "post" points exist to allow for discontinuities.
  */
-export type BlockbenchAnimationFrameSchema =
-    | Point
+export type BlockbenchAnimationFrameSchema<P = Point> =
+    | P
     | {
             lerp_mode?: BlockbenchLerpModeSchema
-            pre?: Point // When lerping towards a point, we lerp towards its pre.
-            post: Point // When lerping away from a point, we lerp away from its post.
+            pre?: P // When lerping towards a point, we lerp towards its pre.
+            post: P // When lerping away from a point, we lerp away from its post.
       }
 
 /**

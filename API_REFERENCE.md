@@ -138,7 +138,11 @@ The ID of the request, or null if the request was rate limited. Pass into delete
 ## animateEntity
 Animates the given entity. Pass `null` for `animation` to stop the entity's current animation (the
 
-`initialTimeFraction` and `animationSpeed` arguments are ignored in that case).
+`initialTimeFraction` and `animationSpeed` arguments are ignored in that case). Keyframes can rotate, move and
+
+scale each part; a scale multiplies the part's own, so `[2, 2, 2]` doubles a head `api.scalePlayerMeshNodes` enlarged.
+
+Scale keyframe values are clamped to between -16 and 16.
 
 
 
@@ -195,11 +199,13 @@ Can be an inbuilt effect E.g. "Speed" (speed boost), "Damage" (damage boost).
 
 For inbuilt just pass the name of the effect and the functionality is handled in-engine.
 
+For inbuilt effects icon and displayName are ignored.
+
 For custom effect, you pass customEffectInfo. The icon can be an InGameIconName or a bloxd item name.
 
-The custom effect onEndCb is an optional helper within which you can undo the effect you applied.
+onEndCb, for inbuilt and custom effects, runs when the effect ends, is removed or is applied again; undo a custom effect in it.
 
-Note that onEndCb will not work for press to code boards, code blocks or world code.
+It doesn't run if the lifeform despawns or leaves first, if the game resets, once the world's code reloads, or if the world's code is out of time when it ends.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -427,6 +433,8 @@ of players in the lobby, or if the area is protected e.g. by spawn area protecti
 ## attemptSpawnVehicle
 Try to spawn a rideable vehicle, which players can mount with an alt action.
 
+A player breaking it removes it without giving them an item: only a vehicle placed from an item gives that item back.
+
 There is a limit to the number of mesh entities with physics that can be created.
 
 WARNING: Either the "onPlayerAttemptSpawnVehicle" or the "onWorldAttemptSpawnVehicle" game callback will be called
@@ -440,7 +448,7 @@ depending on whether "spawnerId" is provided. Calling this function inside those
 | x | `number` |  |
 | y | `number` |  |
 | z | `number` |  |
-| opts | `VehicleSpawnOpts` | Includes: - spawnerId The ID of the player who spawned the vehicle. The vehicle faces away from them. |
+| opts | `VehicleSpawnOpts` | Includes: - spawnerId The ID of the player who spawned the vehicle (a player's id only, not a mob's). The vehicle faces away from them. |
 
 
 
@@ -831,7 +839,7 @@ Create a dropped item.
 | y | `number` |  |
 | z | `number` |  |
 | itemName | `ItemName` | Name of the item. Any item name, including blocks and 'Air' |
-| amount | `number \| null` | The amount of the item in the drop. Defaults to 1 when omitted. Use 0 for a collect-only trigger that does not add to inventory (fires onPlayerPickedUpItem with itemAmount 0). |
+| amount | `number \| null` | The amount of the item in the drop, up to a full inventory (46 stacks of 999). Defaults to 1 when omitted. Use 0 for a collect-only trigger that does not add to inventory (fires onPlayerPickedUpItem with itemAmount 0). |
 | mergeItems | `boolean` | Whether to merge the item into a nearby item of same type, if one exists. Defaults to false. |
 | attributes | `ItemAttributes` | Attributes of the item being dropped |
 | timeTillDespawn | `number` | Time till the item automatically despawns in milliseconds. Defaults to 5 mins, max of 1 hour. |
@@ -1669,7 +1677,7 @@ Get the current health of an entity.
 ## getHeldItem
 Get the currently held item of a player
 
-Returns null if no item is being held
+Returns null if no item is being held, or for a mob, which has no inventory (a mob's held item is its "heldItemName" mob setting)
 
 If an item is held, return an object of the format {name: itemName, amount: amountOfItem}
 
@@ -2583,6 +2591,12 @@ The one default not read from the type/tier is a mob's `riderOffset`, which come
 
 
 
+A vehicle whose definition gives it settings over its type/tier (e.g. the Monster Truck's driving icon, the
+
+Amphibious Buggy's handling on water) is spawned with them as overrides, so they read as overridden here.
+
+
+
 A per-block setting (e.g. `"IceCanAutoStep"`) is `undefined` when that block is unlisted, which means
 
 the block does not change the setting rather than that the setting is off.
@@ -3418,7 +3432,7 @@ Remove an effect from a lifeform.
  
 
 ## removeFollowingEntityFromPlayer
-Remove following entity from an entity
+Remove following entity from an entity. Does nothing for an entity that follows nothing, such as a dropped item
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -3557,7 +3571,9 @@ Remove any previous can/cant change block type settings for a player
  
 
 ## resetCanPickUpItem
-Reset a player's ability to pick up an item. itemId returned by createItemDrop
+Reset a player's ability to pick up an item. itemId returned by createItemDrop.
+
+Lifts one bar set by setCantPickUpItem: the player can pick the item up again only once every bar has been reset.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -3628,7 +3644,7 @@ State from prior calls to this api is lost so if you want to have multiple nodes
  
 
 ## sendFlyingMiddleMessage
-Send a flying middle message to a specific player
+Send a flying middle message to a specific player. "+N XP" messages that arrive faster than they show are added up into one ("+3 XP" twice shows "+6 XP"), and at most 6 of them fly at once.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -3975,7 +3991,9 @@ Less priority than can change block pos/can change block rect
  
 
 ## setCantPickUpItem
-Prevent a player from picking up an item. itemId returned by createItemDrop
+Prevent a player from picking up an item. itemId returned by createItemDrop.
+
+Each call adds one bar: the player can pick the item up again only once every bar has been reset with resetCanPickUpItem.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -4714,6 +4732,12 @@ A setting can also be overridden for one block by naming the block first, e.g.
 `setVehicleSetting(boatId, "IceCanAutoStep", true)`. That is stored as an entry of the matching
 
 `<setting>ByBlock` record, which the physics tick reads as a precomputed block lookup.
+
+
+
+An object setting such as `steering` is replaced whole, including one the vehicle's definition gave it: to change
+
+one field, spread the current value, e.g. `{ ...getVehicleSetting(eId, "steering"), turnRate: 3 }`.
 
 
 

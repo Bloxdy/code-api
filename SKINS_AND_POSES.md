@@ -40,7 +40,7 @@ riding
 
 ## Skin Parts
 
-The following skin parts can be customised: `skin`, `hat`, `head`, `eyebrows`, `eyes`, `back`, `body`, `legs`, `shoes`
+The following skin parts can be customised: `skin`, `hat`, `head`, `eyebrows`, `eyes`, `back`, `body`, `legs`, `shoes`, `hands`
 
 ---
 
@@ -107,6 +107,10 @@ zombie
 ## Shoes (10 skins)
 
 `shoes_none, shoes_0_0, shoes_0_1, shoes_0_2, shoes_1_0, shoes_1_1, shoes_1_2, shoes_2_0, shoes_2_1, shoes_2_2`
+
+## Hands (1 skins)
+
+`hands_none`
 
 ---
 
