@@ -4287,6 +4287,8 @@ minChargeStateToUse must be within the item's chargeStages and set on the base i
 
 fishingRodInfo adjusts existing rods; drops names the replacement mining drop.
 
+fireInterval sets the ms between shots while fire is held (over 150), for an item that already fires on hold (Snowball Launcher, Paintball Guns).
+
 Example: setItemStat(playerId, "Iron Dagger", "comboInfo", { comboWindowMs: 1000, comboMultipliers: [1, 1.5, 2] })
 
 ### Parameters:
@@ -4379,8 +4381,8 @@ Also, this will not kick players out of the lobby if set to a lower value than t
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| softMaxPlayers | `number` |  |
-| maxPlayers | `number` |  |
+| softMaxPlayers | `number` | a whole number of players |
+| maxPlayers | `number` | a whole number of players |
 
 
 

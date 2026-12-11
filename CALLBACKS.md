@@ -1982,6 +1982,8 @@ Return true when the command was handled. Return nothing for any other: any valu
 
 A message world code sends while handling the command that ends with the player's name and then the command, its arguments or what follows its first argument, e.g. "[Whisper] Bob: hi" for "msg Alice hi", counts as their chat, as for onPlayerChat. So does one holding their name and, anywhere, what follows the first argument when that is two or more words and 8+ characters, e.g. "hi there - Bob".
 
+While it handles a command holding a link, messages it sends other players are withheld (a broadcast reaches only the sender), and the sender is told not to post links.
+
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|

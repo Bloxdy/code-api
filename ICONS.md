@@ -114,7 +114,7 @@ Trader Piggy
 
 ---
 
-## Font Awesome Icons (277 icons)
+## Font Awesome Icons (278 icons)
 
 Use with `fa-solid`, `fa-regular`, or `fa-duotone` prefix. Only use these when no Bloxd-native icon fits.
 

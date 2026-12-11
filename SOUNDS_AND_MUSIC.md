@@ -26,7 +26,7 @@ api.broadcastSound(soundName, volume, rate, posSettings?, exceptPlayerId?)
 
 **Tip:** If you want a random similar sound, remove the number suffix from the sound name (e.g., use `"grass"` instead of `"grass1"`).
 
-### Available Sounds (463 total)
+### Available Sounds (464 total)
 
 #### ambient
 `lavaFlow`
@@ -794,6 +794,8 @@ api.broadcastSound(soundName, volume, rate, posSettings?, exceptPlayerId?)
 `phoneVibrate`
 
 `tillPurchase`
+
+`uiClick`
 
 
  
