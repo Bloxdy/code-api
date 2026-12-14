@@ -213,7 +213,7 @@ type ShopItem = {
     hidden?: boolean
     smp?: SmpShopItemMeta // Set by the SMP marketplace plugin only, for its own shop screens
     loadout?: LoadoutShopItemMeta // Set by Cube Warfare only, for its loadout screen
-    bedwars?: BedwarsShopItemMeta // Set by classic Bedwars only, for its shop skin
+    bedwars?: BedwarsShopItemMeta // Set by classic and Lucky Bedwars only, for their shop skin
     // Set by Bloxd games only, on an item whose button offers HyperRank: what the item shows instead where the player's page
     // can't sell it (CrazyGames, an app without store billing), such as greyed with no offer, or `hidden` for an item that
     // is only the offer (not drawn; its category's tab and the shop button still count it, so never put one alone in a category)
@@ -247,7 +247,7 @@ type ShopCategoryConfig = Partial<{
     description: string | CustomTextStyling
     smp: SmpShopCategoryKind // Set by the SMP marketplace plugin with its dedicatedUi option only: clients draw this category's body with the marketplace's own screens
     loadout: LoadoutShopCategory // Set by Cube Warfare only: clients draw its loadout categories as one loadout screen
-    bedwars: BedwarsShopCategory // Set by classic Bedwars only: clients draw a shop holding any as its icon tabs and tiles, others as tabs after them
+    bedwars: BedwarsShopCategory // Set by classic and Lucky Bedwars only: clients draw a shop holding any as its icon tabs and tiles, others as tabs after them
 }>
 
 type MobSpawnOpts<TMobType extends MobType> = Partial<{

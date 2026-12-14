@@ -199,7 +199,7 @@ Can be an inbuilt effect E.g. "Speed" (speed boost), "Damage" (damage boost).
 
 For inbuilt just pass the name of the effect and the functionality is handled in-engine.
 
-For inbuilt effects icon and displayName are ignored.
+For inbuilt effects icon and displayName are ignored, with a warning.
 
 For custom effect, you pass customEffectInfo. The icon can be an InGameIconName or a bloxd item name.
 
@@ -1656,12 +1656,12 @@ What kind of entity it is: "Player", or a mob's type like "Draugr Zombie" or "Pi
  
 
 ## getHealth
-Get the current health of an entity.
+Get the current health of a lifeform (a player or mob).
 
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| entityId | `PlayerId` |  |
+| lifeformId | `LifeformId` |  |
 
 
 
@@ -2416,12 +2416,12 @@ Get a player's currently selected inventory slot
  
 
 ## getShieldAmount
-Get the current shield of an entity.
+Get the current shield of a lifeform (a player or mob).
 
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| entityId | `EntityId` |  |
+| lifeformId | `LifeformId` |  |
 
 
 
