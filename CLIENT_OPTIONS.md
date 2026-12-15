@@ -753,11 +753,11 @@ How long, in whole milliseconds (0 to 60000), an ez bridging block takes to grow
 
 Assisted towering: a player with no movement input can place a block on the one beneath them - into
 
- their own feet. Depending on the player's version of the feature, it either grows there for
+ their own feet: they jump and it is placed beneath them as their feet clear it. A player who can't
 
- `ezToweringGrowMs` and then lifts them onto it, or they jump and it is placed beneath them as their
+ jump up (flying, no jump, or able to fly) gets it grown there for `ezToweringGrowMs` instead, then
 
- feet clear it. Only blocks ez bridging can place can be towered with.
+ lifted onto it. Only blocks ez bridging can place can be towered with.
 
  
 
@@ -771,7 +771,9 @@ Assisted towering: a player with no movement input can place a block on the one 
 
 How long, in whole milliseconds (0 to 60000), an ez towering block takes to grow before it becomes
 
- solid, for players whose ez towering grows the block. 0 places it instantly. Applies in creative too
+ solid, for players who can't jump up (flying, no jump, or able to fly); everyone else jumps instead,
+
+ so it doesn't change their towering speed. 0 places it instantly. Applies in creative too
 
  when set. Null uses the default: 900ms, or instant in creative.
 

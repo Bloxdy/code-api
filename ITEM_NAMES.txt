@@ -1,4 +1,4 @@
-# Item Names (1571 items)
+# Item Names (1572 items)
 
 Wood Pickaxe
 Stone Pickaxe
@@ -1539,6 +1539,7 @@ Nova Multitool
 Pocket Terminal
 Comet Beacon
 Nova Wrench
+River Water Bucket
 INTERNAL_MESH_Dash Off Roader Silhouette
 INTERNAL_MESH_Dash Hovercraft Silhouette
 INTERNAL_MESH_Dash Armored Car Silhouette

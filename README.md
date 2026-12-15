@@ -34,6 +34,8 @@ World Code runs for the whole world instead of when someone clicks. Open it with
 
 - `api.log` and `console.log` do the same thing: each shows its values in chat as a `Log:` message.
 - When the last line of a code block or board has a value, the player who ran it sees that value as a `Result:` message.
+- The Code Editor's Console lists these messages and World Code's errors, each error with the file and line it came from.
+- The world's owner can keep World Code's logs or errors out of chat (More Options in the Code Editor, or the Lobby Manage menu): they then show only in the Console of players who can open the world's code.
 
 ## Next steps
 

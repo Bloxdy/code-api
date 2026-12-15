@@ -1,4 +1,4 @@
-# Block Names (1591 blocks)
+# Block Names (1592 blocks)
 #
 # Each block name listed below is the ROOT block - use it exactly as shown (no suffix).
 # Some blocks also have meta variants, indicated by codes in brackets.
@@ -1618,3 +1618,4 @@ Dash Road 44
 Dash Lane Line 44
 Dash Centre Line 44
 One Way Glass [R]
+River Water
