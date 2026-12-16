@@ -271,15 +271,26 @@ The name tag info of the player:
 
  ```ts
  {
-     backgroundColor?: string
-     content?: StyledText[]
-     subtitle?: StyledText[]
-     subtitleBackgroundColor?: string
+     backgroundColor?: ColourOrGradient
+     content?: (CustomTextStyling[number] | RankInfo)[]
+     subtitle?: CustomTextStyling[number][]
+     subtitleBackgroundColor?: ColourOrGradient
      minLighting?: number
      healthbar?: { display?: "always" | "never" | "onDamage"; height?: FontSize; backgroundColour?: string; foregroundColour?: string | { healthFraction: number; colour: string }[] }
-     border?: { colour: string; style?: "solid" | "glow" | "double"; width?: FontSize; applyTo?: "both" | "nametag" | "healthbar" }
+     border?: { colour: ColourOrGradient; style?: "solid" | "glow" | "double"; width?: FontSize; applyTo?: "both" | "nametag" | "healthbar" }
  }
+ // A CSS colour, or a linear gradient: CSS colours from start to end, each optionally with its stop ("purple 40%"),
+ // and its angle in degrees as CSS linear-gradient's (90, the default, runs left to right; 180 top to bottom)
+ type ColourOrGradient = string | { colours: string[]; angle?: number }
  ```
+
+ Content and subtitle take what sendMessage does: text, icons (in-game icons, items, blocks and Font Awesome icons),
+
+ translations, key bindings and progress bars, with fontSize in px. A gun's icon draws nothing, nor does an icon
+
+ that is a rank's or the account level's trophy (refused). A glow border glows in its gradient's first colour.
+
+ E.g. `{ backgroundColor: { colours: ["black", "purple"] }, content: [{ icon: "crown", style: { color: "gold" } }, " Name"] }`
 
  
 
