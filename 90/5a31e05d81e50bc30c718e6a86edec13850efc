@@ -1,0 +1,7 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5+threadwell.capture.11",
+  "base_commit_sha": "905a31e05d81e50bc30c718e6a86edec13850efc",
+  "prompts": {}
+}
