@@ -1216,6 +1216,71 @@ Called when a player leaves the lobby
 
 
 
+## onPlayerMembershipChanged
+Called when a player becomes or stops being a member of one of your game's memberships. Give members their perks here. It is called only while the player is in your game, at these times:
+
+- after `onPlayerJoin`, once for each membership they have, and again for each when your code restarts.
+
+- when they join one through `api.promptMembershipPurchase`, before `onPurchasePromptClosed`. A join can still go through when the prompt ended "failed". If they left the game before it went through, it comes when they next join.
+
+- with `isActive` false when one ends while they are here, usually within seconds.
+
+
+
+A membership ends when:
+
+- the player ends it in My MemberCores, which they can do once its 30-day lock is over.
+
+- their MemberCore plan ends. This can be an hour or more after their paid time is up.
+
+- their plan moves to a smaller one that doesn't cover it.
+
+- their plan is refunded.
+
+
+
+A membership doesn't end when you stop selling it, Bloxd takes it off sale, you unpublish your game or you can't sell. Members keep it. In the first three cases, or if Bloxd takes away your right to sell, they can end it straight away, before its 30-day lock is over.
+
+
+
+A test membership, joined in the world you export your game from, ends the second time its player leaves, so you can check its perks come back when they rejoin. It also ends if they don't rejoin within a day.
+
+
+
+This isn't called when a player leaves, even for a test membership. It isn't called either when a membership ends while they are away, or if its end call is missed: it just isn't announced at their next join. So never save who is a member: give perks only from this callback or `api.getPlayerMemberships`.
+
+
+
+```js
+onPlayerMembershipChanged = (playerId, membershipId, isActive, isTest) => {
+  if (membershipId !== "vip") {
+    return
+  }
+  // For this visit only: never save who is a member
+  api.setClientOption(playerId, "speedMultiplier", isActive ? 1.5 : 1)
+  if (!isActive) {
+    api.sendMessage(playerId, "Your VIP membership has ended.")
+  }
+}
+```
+
+
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| playerId | `PlayerId` | The player |
+| membershipId | `string` | The membership's ID for World Code |
+| isActive | `boolean` | Whether they are a member now |
+| isTest | `boolean` | A test membership, joined in the world you export your game from: it uses no MemberCores and ends the second time its player leaves |
+
+
+
+
+
+
+
+
 ## onPlayerMoveInvenItem
 Called for all types of inventory item movement.
 
@@ -1417,6 +1482,26 @@ Called when a player presses a custom button
 |-----------|------|-------------|
 | playerId | `PlayerId` | The id of the player pressing the button |
 | buttonId | `string` | The id of the button pressed |
+
+
+
+
+
+
+
+
+## onPlayerProductPurchased
+Called when a player has paid for one of your game's products through `api.promptProductPurchase`, while they are still in your game: give them what they bought here. Called once per purchase; `onPurchasePromptClosed` follows.
+
+
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| playerId | `PlayerId` | The player who bought it |
+| productId | `string` | The product's ID for World Code |
+| promptId | `string` | The id `api.promptProductPurchase` returned |
+| isTest | `boolean` | A test purchase, in the world you export your game from: nothing was charged |
 
 
 
@@ -1670,6 +1755,35 @@ Called when a player uses a throwable item
 | playerId | `PlayerId` | The id of the player using the throwable item |
 | throwableName | `ThrowableItem` | The name of the throwable item |
 | thrownEntityId | `EntityId` | The id of the projectile created by the player |
+
+
+
+
+
+
+
+
+## onPurchasePromptClosed
+Called once for every purchase prompt when it ends, after `onPlayerProductPurchased` or `onPlayerMembershipChanged` for a purchase, and after `onPlayerLeave` for a prompt still open when its player leaves. Not called for prompts open when the game resets.
+
+
+
+```js
+onPurchasePromptClosed = (playerId, promptId, outcome) => {
+  if (outcome === "purchased") {
+    api.playSound(playerId, "levelup", 0.6, 1)
+  }
+}
+```
+
+
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| playerId | `PlayerId` | The player who was prompted |
+| promptId | `string` | The id the prompt method returned |
+| outcome | `CreatorPurchasePromptOutcome` | "purchased"; "declined" (closed it); "failed" (not charged, or refunded; a membership may still join); "unavailable" (not charged, or refunded: it went off sale or changed price, they're a member already, they were prompted too often, or your code no longer defines onPlayerProductPurchased or onPlayerMembershipChanged); "left" (left the game first) |
 
 
 

@@ -86,6 +86,7 @@ type RecipesForItem =
     }[]
 
 type StyledIcon = {
+    // World Code may not draw the Dev tag's icon or Hyper Rank's logo
     icon: string
     style?: {
         color?: string

@@ -2,6 +2,12 @@
 
 Here you can discover the latest changes to the API.
 
+### 17th December 2026
+- Sell products in your custom game for SuperGems! Add one in your game's Monetise tab in Studio and call [`api.promptProductPurchase(playerId, productId)`](#apiReference-promptProductPurchase) to show the player a purchase popup. Give them what they bought in [`onPlayerProductPurchased`](#callbacks-onPlayerProductPurchased), and see how every prompt ended in [`onPurchasePromptClosed`](#callbacks-onPurchasePromptClosed). [`api.getProductInfo(productId)`](#apiReference-getProductInfo) gives a product's name and price. Test them straight away in the world you export your game from, where anyone who can edit its code buys as a test, nothing charged. Players can buy them in your published game once Bloxd approves them.
+- Sell memberships for MemberCores: perks players keep while they back your game. Call [`api.promptMembershipPurchase(playerId, membershipId)`](#apiReference-promptMembershipPurchase) to ask a player to join, give and take away perks in [`onPlayerMembershipChanged`](#callbacks-onPlayerMembershipChanged), list a player's memberships with [`api.getPlayerMemberships(playerId)`](#apiReference-getPlayerMemberships), and get a membership's name and price with [`api.getMembershipInfo(membershipId)`](#apiReference-getMembershipInfo). A test join in that world uses no MemberCores and ends the second time you leave.
+- See the [Monetise your game how-to](#howTo-Monetise your game) for a complete example with a product and a membership.
+- [`colorInLobbyLeaderboard`](#entitySettings-colorInLobbyLeaderboard) takes a linear gradient as well as a colour, as a nametag's backgrounds do, e.g. `api.setTargetedPlayerSettingForEveryone(playerId, "colorInLobbyLeaderboard", { colours: ["black", "purple"] })`.
+
 ### 24th November 2026
 - A `"follow"` [`gameCamera`](#clientOptions-gameCamera) takes `anchor: "eye"`, to watch another player through their eyes: it sits at their eye and looks where they look, their body hidden, e.g. `{ mode: "follow", target: otherPlayerId, anchor: "eye" }`. Its `offset` is now optional, 0 if left out.
 

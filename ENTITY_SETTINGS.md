@@ -112,11 +112,13 @@ Whether the entity can be seen by the relevant player
 
 ## colorInLobbyLeaderboard
 
-**Type:** `string`
+**Type:** `ColourOrGradient`
 
 **Default:** `""`
 
-The colour of the player in the lobby leaderboard.
+The colour of the player's row in the lobby leaderboard: a CSS colour, or a linear gradient `{ colours, angle? }` as
+
+ a nametag's backgroundColor takes, e.g. `{ colours: ["black", "purple"] }`.
 
  
 

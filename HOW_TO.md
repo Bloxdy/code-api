@@ -685,6 +685,255 @@ function loadSchematic(schematicPath, destination) {
 loadSchematic("maps/arena.bloxdschem", [0, 64, 0])
 ```
 
+## Monetise your game
+
+Monetisation is in beta and we're actively working on it.
+
+You can earn money from your Bloxd game. Earning money lets you spend more time making your game brilliant for all players. You can monetise a game once you meet the requirements.
+
+### Requirements
+
+- For now, while monetisation is in beta, you need an invite to get access.
+- You're signed in with Google, Microsoft or Apple.
+- You have a creator rank, earned when a game you've published keeps players coming back.
+
+Once you meet them, press **Enable Monetisation** in the Monetise tab in Studio to start.
+
+### Test purchases
+
+- When you edit your source world (the world you export your game from with `//export <name>`), players who can edit its code buy as a test. In your published game, everyone buys for real.
+- Test purchases don't charge you: they spend no SuperGems or MemberCores.
+- A test membership ends the second time you leave. Leave and rejoin within a day to check members get their perks when they join, then leave and rejoin again to check they lose them once it ends.
+
+![A test membership popup: its yellow Test badge says you will not be charged and the membership expires the second time you leave](/textures/docs/guides/monetise-test-membership.webp)
+
+### Sell products
+
+Sell items in your custom game for SuperGems:
+
+1. Add a product in your game's Monetise tab in Studio, giving it an ID for World Code such as `diamonds_10` and a price of 250 to 10,000 SuperGems. Bloxd reviews it before players can buy it.
+2. Give players what they buy in `onPlayerProductPurchased`, which is called once per purchase.
+3. Call `api.promptProductPurchase(playerId, productId)` when the player asks to buy: Bloxd shows them a purchase popup. `api.getProductInfo(productId)` gives its name and price in SuperGems for your own shop UI.
+4. Test it in your source world, approved or not. Players can buy it once Bloxd approves it and you publish the game in Studio.
+
+`onPurchasePromptClosed` tells you how every prompt ended: `purchased`, `declined`, `failed`, `unavailable` or `left` (they left the game first); a player keeps a charge only for `purchased`: any other is refunded. In a test purchase, `onPlayerProductPurchased`'s `isTest` is `true`. A running game sees a new product within a minute or two, and a change to an approved one once Bloxd approves it. If a prompt doesn't open while you're there, your Code Editor console says why.
+
+### Sell memberships
+
+Memberships give players perks for as long as they back your game with MemberCores:
+
+1. Add one in your game's Monetise tab in Studio, priced at 1 to 10 MemberCores.
+2. Give or take away the perk in `onPlayerMembershipChanged`, not on how a prompt closed: a join can still arrive after its prompt ended `failed`. It tells you when a player becomes a member, after `onPlayerJoin` for each membership they join your game with, and when one ends while they're here (`isActive` false). One that ends while they're away isn't announced at their next join, so never save a perk.
+3. Call `api.promptMembershipPurchase(playerId, membershipId)` to ask a player to join. `api.getMembershipInfo(membershipId)` gives its name and price in MemberCores.
+
+`api.getPlayerMemberships(playerId)` lists the memberships a player has. In a test join, `onPlayerMembershipChanged`'s `isTest` is `true`.
+
+### Diamond Shop
+
+A Buy button (or J) sells 10 Diamonds, and a Join VIP button (or K) sells a VIP membership whose members run faster.
+
+```js
+/* DIAMOND SHOP — sells Diamonds for SuperGems and a VIP membership for MemberCores (World Code).
+   Needs an exported custom game, with the product and membership added in its Monetise tab in Studio.
+   Test in the world you export it from; players buy once you publish it.
+   Press Buy or Join VIP. */
+
+/* ========================= SETTINGS — SAFE TO EDIT ========================= */
+
+/* --- What you sell: the product's ID for World Code, from your game's Monetise tab in Studio, and what a player gets for it --- */
+var PRODUCT_ID = "diamonds_10"
+var ITEM_NAME = "Diamond"
+var ITEM_AMOUNT = 10
+
+/* --- The VIP membership: its ID for World Code, from the same tab, and its perk: members run faster --- */
+var VIP_MEMBERSHIP_ID = "vip"
+var VIP_SPEED_MULTIPLIER = 1.5
+
+/* --- Buttons --- */
+var BUY_BUTTON_ICON = "Diamond"
+var BUY_BUTTON_KEY = "KeyJ"
+var VIP_BUTTON_ICON = "crown"
+var VIP_BUTTON_KEY = "KeyK"
+
+/* --- Messages --- */
+var MESSAGE_THANKS = "Thanks for your purchase!"
+var MESSAGE_FAILED = "That didn't finish. If nothing happens soon, try again."
+var MESSAGE_UNAVAILABLE = "That isn't available right now. Nothing was spent."
+var MESSAGE_NOT_ON_SALE = "That isn't on sale right now."
+var MESSAGE_INVENTORY_FULL = "Free a slot in your inventory first."
+var MESSAGE_VIP_ON = "You're a VIP: you run faster!"
+var MESSAGE_VIP_OFF = "Your VIP membership has ended."
+var MESSAGE_ALREADY_VIP = "You're a VIP already."
+
+var ACCENT_COLOUR = "#66ccff"
+var GAME_VERSION = 5
+
+/* ===================== ADVANCED — EDIT WITH CARE ===================== */
+
+var BUY_BUTTON_ID = "buyProduct"
+var VIP_BUTTON_ID = "joinVip"
+/* The product's price and name can change after review, so the HUD reads them again this often. */
+var PRODUCT_REFRESH_MS = 10 * 1000
+
+var state = {
+	nextProductRefreshMs: 0,
+	/* What the HUD last showed everyone, so it is sent again only when it changes. */
+	shownProductLine: null,
+}
+
+/* ================ GAME CODE — you usually don't need to edit below here ================ */
+
+/* ---------- The product ---------- */
+
+/* product is null before you add it in Studio, and in a world before you export it. */
+function productLine(product) {
+	if (!product) {
+		return "Not for sale here"
+	}
+	var line = product.name + ": " + product.priceSuperGems + " SuperGems"
+	if (!product.isOnSale) {
+		line += "\n(not on sale right now)"
+	}
+	return line
+}
+
+function buildRightInfo(line) {
+	return [
+		{ str: "v" + GAME_VERSION + "\n", style: { color: "#aaaaaa", fontSize: "11px" } },
+		{ str: "Diamond Shop\n", style: { color: ACCENT_COLOUR, fontWeight: "700", fontSize: "16px" } },
+		{ str: line + "\n", style: { color: "#ffffff", fontSize: "13px" } },
+	]
+}
+
+function showProduct(pid) {
+	api.setClientOption(pid, "RightInfoText", buildRightInfo(productLine(api.getProductInfo(PRODUCT_ID))))
+}
+
+/* Shows everyone the product's name and price again, if they changed. */
+function refreshProduct() {
+	var line = productLine(api.getProductInfo(PRODUCT_ID))
+	if (line === state.shownProductLine) {
+		return
+	}
+	state.shownProductLine = line
+	var playerIds = api.getPlayerIds()
+	for (var i = 0; i < playerIds.length; i++) {
+		api.setClientOption(playerIds[i], "RightInfoText", buildRightInfo(line))
+	}
+}
+
+/* ---------- Buying ---------- */
+
+/* A prompt that couldn't open: your Code Editor console says why. One on sale most often has its popup open already,
+   which needs no message. Otherwise you haven't added it in Studio yet, it awaits review (only tests work then), the
+   world isn't exported yet, or the player can't edit this world's code. */
+function promptRefused(pid, listing) {
+	if (!listing || !listing.isOnSale) {
+		api.sendMessage(pid, MESSAGE_NOT_ON_SALE)
+	}
+}
+
+function promptPurchase(pid) {
+	/* Room for them, if it is listed: a free slot, or Diamonds already held to stack onto (giveDiamonds drops any that don't fit). */
+	var product = api.getProductInfo(PRODUCT_ID)
+	if (product && api.getInventoryFreeSlotCount(pid) < 1 && api.getInventoryItemAmount(pid, ITEM_NAME) === 0) {
+		api.sendMessage(pid, MESSAGE_INVENTORY_FULL)
+		return
+	}
+	/* Bloxd shows the purchase popup. Its outcome arrives in onPurchasePromptClosed. */
+	if (api.promptProductPurchase(pid, PRODUCT_ID) === null) {
+		promptRefused(pid, api.getProductInfo(PRODUCT_ID))
+	}
+}
+
+/* Items that no longer fit (the inventory filled while the popup was open) drop at the player's feet. */
+function giveDiamonds(pid) {
+	var given = api.giveItem(pid, ITEM_NAME, ITEM_AMOUNT)
+	if (given < ITEM_AMOUNT) {
+		var pos = api.getPosition(pid)
+		api.createItemDrop(pos[0], pos[1], pos[2], ITEM_NAME, ITEM_AMOUNT - given)
+	}
+}
+
+/* ---------- VIP ---------- */
+
+function isVip(pid) {
+	return api.getPlayerMemberships(pid).includes(VIP_MEMBERSHIP_ID)
+}
+
+function promptVip(pid) {
+	if (isVip(pid)) {
+		api.sendMessage(pid, MESSAGE_ALREADY_VIP)
+		return
+	}
+	/* Bloxd shows the membership popup. Joining arrives in onPlayerMembershipChanged. */
+	if (api.promptMembershipPurchase(pid, VIP_MEMBERSHIP_ID) === null) {
+		promptRefused(pid, api.getMembershipInfo(VIP_MEMBERSHIP_ID))
+	}
+}
+
+/* ---------- Callbacks ---------- */
+
+tick = () => {
+	var now = Date.now()
+	if (now >= state.nextProductRefreshMs) {
+		state.nextProductRefreshMs = now + PRODUCT_REFRESH_MS
+		refreshProduct()
+	}
+}
+
+onPlayerJoin = (pid) => {
+	showProduct(pid)
+	api.setClientOption(pid, "customButtons", [
+		{ id: BUY_BUTTON_ID, icon: BUY_BUTTON_ICON, keycode: BUY_BUTTON_KEY, description: "Buy " + ITEM_AMOUNT + " Diamonds" },
+		{ id: VIP_BUTTON_ID, icon: VIP_BUTTON_ICON, keycode: VIP_BUTTON_KEY, description: "Join VIP" },
+	])
+}
+
+onPlayerPressedButton = (pid, buttonId) => {
+	if (buttonId === BUY_BUTTON_ID) {
+		promptPurchase(pid)
+	} else if (buttonId === VIP_BUTTON_ID) {
+		promptVip(pid)
+	}
+}
+
+/* Give what was bought here, once per purchase, test purchases too. */
+onPlayerProductPurchased = (pid, productId) => {
+	if (productId !== PRODUCT_ID) {
+		return
+	}
+	giveDiamonds(pid)
+	api.sendMessage(pid, MESSAGE_THANKS, { color: ACCENT_COLOUR })
+	api.playSound(pid, "levelup", 0.6, 1)
+}
+
+/* After onPlayerJoin for each membership a player has, when they join one, and when one ends:
+   give and take away perks here. A test join ends the second time its player leaves. */
+onPlayerMembershipChanged = (pid, membershipId, isActive) => {
+	if (membershipId !== VIP_MEMBERSHIP_ID) {
+		return
+	}
+	api.setClientOption(pid, "speedMultiplier", isActive ? VIP_SPEED_MULTIPLIER : 1)
+	if (isActive) {
+		api.sendMessage(pid, MESSAGE_VIP_ON, { color: ACCENT_COLOUR })
+	} else {
+		api.sendMessage(pid, MESSAGE_VIP_OFF)
+	}
+}
+
+/* Every prompt ends here once, but for those open when the game resets. "purchased" was thanked above,
+   a player who closed the popup needs no message, and after "left" there is no one to tell. */
+onPurchasePromptClosed = (pid, promptId, outcome) => {
+	if (outcome === "failed") {
+		api.sendMessage(pid, MESSAGE_FAILED)
+	} else if (outcome === "unavailable") {
+		api.sendMessage(pid, MESSAGE_UNAVAILABLE)
+		refreshProduct()
+	}
+}
+```
+
 ## More coming soon!
 
 If you think there are any guides we should add to this page, let us know in Discord!

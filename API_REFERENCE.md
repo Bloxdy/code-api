@@ -1931,6 +1931,34 @@ Returns if the current lobby the game is running in is special - e.g. a discord 
 
  
 
+## getMembershipInfo
+Get one of your game's memberships by its ID, e.g. to show its price before prompting.
+
+
+
+```js
+const info = api.getMembershipInfo("vip")
+if (info) {
+  api.sendMessage(playerId, info.name + ": " + info.priceMemberCores + " MemberCores")
+}
+```
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| membershipId | `string` | The membership's ID for World Code, from your game's Monetise tab in Studio |
+
+
+
+### Returns:
+`CreatorMembershipInfo | null`
+
+ 
+
+Its `name`, `description`, `icon` (an item or block name, or a Font Awesome icon name such as "star"), `priceMemberCores` and `isOnSale`: false while players can't join it in your published game, which is what it says in the world you export it from too (you can still join it there as a test). null if there's no membership with that ID to sell here: a product's ID (use api.getProductInfo), in a world that isn't exported yet, not added yet (a new one takes a minute or two to arrive), rejected before approval, or stopped
+
+ 
+
 ## getMetaInfo
 Splits the block name by '|'. If no meta info, metaInfo is ''
 
@@ -2264,6 +2292,33 @@ Get all the player ids.
 
  
 
+## getPlayerMemberships
+Get the memberships of your game a player has.
+
+
+
+```js
+if (api.getPlayerMemberships(playerId).includes("vip")) {
+  api.sendMessage(playerId, "Welcome back, VIP!")
+}
+```
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| playerId | `PlayerId` |  |
+
+
+
+### Returns:
+`string[]`
+
+ 
+
+The IDs for World Code of the player's memberships of your game
+
+ 
+
 ## getPlayerPartyWhenJoined
 Returns the party that the player was in when they joined the game. The returned object contains the playerDbIds, as well
 
@@ -2353,6 +2408,34 @@ Get position of a player / entity.
  
 
 
+
+ 
+
+## getProductInfo
+Get one of your game's products by its ID, e.g. to show its price before prompting.
+
+
+
+```js
+const info = api.getProductInfo("diamonds_10")
+if (info) {
+  api.sendMessage(playerId, info.name + ": " + info.priceSuperGems + " SuperGems")
+}
+```
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| productId | `string` | The product's ID for World Code, from your game's Monetise tab in Studio |
+
+
+
+### Returns:
+`CreatorProductInfo | null`
+
+ 
+
+Its `name`, `description`, `icon` (an item or block name, or a Font Awesome icon name such as "star"), `priceSuperGems` and `isOnSale`: false while players can't buy it in your published game, which is what it says in the world you export it from too (you can still buy it there as a test). null if there's no product with that ID to sell here: a membership's ID (use api.getMembershipInfo), in a world that isn't exported yet, not added yet (a new one takes a minute or two to arrive), rejected before approval, or stopped
 
  
 
@@ -3247,6 +3330,70 @@ Can be queued.
 
 
 
+
+ 
+
+## promptMembershipPurchase
+Ask a player to join one of your game's memberships with their MemberCores. Bloxd shows them a popup with the membership's name, icon and price in MemberCores; nothing changes unless they press Join. Give members their perks in onPlayerMembershipChanged, which also fires for each membership a player already has when they join, and when one ends while they are in your game. onPurchasePromptClosed tells you how every prompt ended. In the world you export your game from, joining is a test for players who can edit its code: it uses no MemberCores and ends the second time they leave, so they can check its perks come back when they rejoin.
+
+
+
+```js
+onPlayerMembershipChanged = (playerId, membershipId, isActive, isTest) => {
+  if (membershipId === "vip") {
+    api.setClientOption(playerId, "speedMultiplier", isActive ? 1.5 : 1)
+  }
+}
+
+api.promptMembershipPurchase(playerId, "vip")
+```
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| playerId | `PlayerId` |  |
+| membershipId | `string` | The membership's ID for World Code, from your game's Monetise tab in Studio |
+
+
+
+### Returns:
+`string | null`
+
+ 
+
+The prompt's id, or null if it couldn't open: the player already has a prompt open, was prompted 10 times in the last minute or is a member already, the membership isn't on sale (you can still join it as a test in the world you export your game from), you haven't defined onPlayerMembershipChanged, or it's a world that isn't exported yet or the player can't edit its code. Your Code Editor console says why, unless another prompt was open
+
+ 
+
+## promptProductPurchase
+Ask a player to buy one of your game's products for SuperGems. Bloxd shows them a purchase popup with the product's name, icon and price; nothing is charged unless they press Buy. Give them the product in onPlayerProductPurchased. onPurchasePromptClosed tells you how every prompt ended. In the world you export your game from, purchases by players who can edit its code are tests: nothing is charged.
+
+
+
+```js
+onPlayerProductPurchased = (playerId, productId, promptId, isTest) => {
+  if (productId === "diamonds_10") {
+    api.giveItem(playerId, "Diamond", 10)
+  }
+}
+
+api.promptProductPurchase(playerId, "diamonds_10")
+```
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| playerId | `PlayerId` |  |
+| productId | `string` | The product's ID for World Code, from your game's Monetise tab in Studio |
+
+
+
+### Returns:
+`string | null`
+
+ 
+
+The prompt's id, or null if it couldn't open: the player already has a prompt open or was prompted 10 times in the last minute, the product isn't on sale (you can still buy it as a test in the world you export your game from), you haven't defined onPlayerProductPurchased, or it's a world that isn't exported yet or the player can't edit its code. Your Code Editor console says why, unless another prompt was open
 
  
 
