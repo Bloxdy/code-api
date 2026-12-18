@@ -96,6 +96,24 @@ Amount of air jumps the player has
 
 
 
+## airKeepsSurfaceVelocity
+
+**Type:** `boolean`
+
+**Default:** `false`
+
+Whether a player who leaves a moving surface (a conveyor block's `surfaceVelocity`), by a jump, a jump pad or off
+
+ its edge, keeps moving with it until they land, swim, climb, glide, float, fly or meet a cobweb: their steering,
+
+ friction and drag stay relative to it, as on it, so a `setVelocity` mid-air is pulled back toward its speed. Off,
+
+ the air takes the carried speed away as soon as they steer (the default).
+
+ 
+
+
+
 ## airMomentumConservation
 
 **Type:** `boolean`
