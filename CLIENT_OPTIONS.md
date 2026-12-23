@@ -372,13 +372,35 @@ Whether to allow players to fish with the default
 
 
 
+## canFly
+
+**Type:** `boolean`
+
+**Default:** `false`
+
+Whether the player can fly without the rest of creative mode, e.g. as a reward. They double-tap jump to start or
+
+ stop, or tap the Fly key on touch screens, and take no fall damage while this is on. If you turn it off while they
+
+ are in the air they fall, and that one landing doesn't hurt them.
+
+ 
+
+ `creative: true` lets the player fly too, whatever this is set to. `useCreativeInventory` is separate: set both to
+
+ give both without the rest of creative mode.
+
+ 
+
+
+
 ## canPickBlocks
 
 **Type:** `boolean`
 
 **Default:** `true`
 
-Whether the player can pick blocks (middle mouse click on PC), ignored if creative is false
+Whether the player can pick blocks (middle mouse click on PC), ignored unless `creative` or `useCreativeInventory` is true
 
  
 
@@ -498,7 +520,15 @@ The target the compass will point towards
 
 **Default:** `false`
 
-Whether the player is in creative mode
+Whether the player is in creative mode: they can fly, take any item from the creative menu, place blocks without
+
+ using them up and break blocks almost instantly.
+
+ 
+
+ `true` turns on both `canFly` and `useCreativeInventory`, whatever they are set to. To give only one of those, leave
+
+ `creative` as `false` and set that option. Setting `creative` back to `false` leaves the other two as you set them.
 
  
 
@@ -811,6 +841,22 @@ Whether to deal damage to the player when they fall
 
 
 
+## fallingCritMultiplier
+
+**Type:** `number`
+
+**Default:** `0`
+
+Damage multiplier for the player's melee hits while they are falling, shown as critical hits. From 0 to 10.
+
+ 0 means hits while falling are normal hits. 1.35 is 35% more damage, the falling crit Bloxd had before 21st December 2026.
+
+ Works on players and mobs.
+
+ 
+
+
+
 ## fillBrokenBlocksWithWater
 
 **Type:** `boolean`
@@ -829,7 +875,7 @@ Whether a block the player breaks fills with flowing water when Water touches it
 
 **Default:** `1.5`
 
-Multiplier for the flying speed in creative mode
+Multiplier for the flying speed, for players who can fly (`creative` or `canFly`)
 
  
 
@@ -1217,7 +1263,9 @@ Background colour of the hotbar, inventory and crafting panels, as a hex string 
 
 **Default:** `true`
 
-Whether the player can move items in their inventory, only applicable if useInventory is true
+Whether the player can move items in their inventory, only applicable if useInventory is true.
+
+ With this off, they can still drop their own items, but can't take items from the creative menu, not even by dropping them.
 
  
 
@@ -1843,6 +1891,32 @@ The contents of the action button. Supports custom text styling. onTouchscreenAc
 **Default:** `1`
 
 Multiplier for the time to break any block
+
+ 
+
+
+
+## useCreativeInventory
+
+**Type:** `boolean`
+
+**Default:** `false`
+
+Whether the player gets the creative menu without the rest of creative mode: they can take any item from it, free and
+
+ as often as they like, and pick blocks (see `canPickBlocks`). Blocks they place are used up and breaking takes the
+
+ normal time. They can drop, trade and store what they take. The menu replaces crafting by hand in their inventory, as
+
+ it does in creative; crafting tables still work. It never swaps away an item they hold: they take into an empty slot.
+
+ Placing an item of their own on the menu deletes it, as in creative. Needs `useInventory`, `useFullInventory` and `inventoryItemsMoveable`.
+
+ 
+
+ `creative: true` gives the player the creative menu too, whatever this is set to. `canFly` is separate: set both to
+
+ give both without the rest of creative mode.
 
  
 

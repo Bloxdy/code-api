@@ -114,7 +114,7 @@ Trader Piggy
 
 ---
 
-## Font Awesome Icons (278 icons)
+## Font Awesome Icons (283 icons)
 
 Use with `fa-solid`, `fa-regular`, or `fa-duotone` prefix. Only use these when no Bloxd-native icon fits.
 
@@ -148,6 +148,7 @@ fa-solid fa-bells
 fa-solid fa-block-brick
 fa-solid fa-block-question
 fa-solid fa-bolt
+fa-solid fa-bookmark
 fa-solid fa-boot
 fa-solid fa-bug
 fa-solid fa-calendar
@@ -190,6 +191,7 @@ fa-solid fa-cube
 fa-solid fa-cubes
 fa-solid fa-cut
 fa-solid fa-deer
+fa-solid fa-desktop
 fa-solid fa-dice
 fa-solid fa-dizzy
 fa-solid fa-door-closed
@@ -280,9 +282,11 @@ fa-solid fa-map-marker-check
 fa-solid fa-map-marker-times
 fa-solid fa-map-marker-xmark
 fa-solid fa-masks-theater
+fa-solid fa-message-lines
 fa-solid fa-minus
 fa-solid fa-minus-square
 fa-solid fa-mitten
+fa-solid fa-mobile-screen-button
 fa-solid fa-moon
 fa-solid fa-mouse
 fa-solid fa-mug-hot
@@ -389,6 +393,7 @@ fa-solid fa-volume-down
 fa-solid fa-volume-low
 fa-solid fa-volume-medium
 fa-solid fa-volume-slash
+fa-solid fa-wand-magic-sparkles
 fa-solid fa-warning
 fa-solid fa-wifi
 fa-solid fa-wifi-3

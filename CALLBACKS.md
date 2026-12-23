@@ -1229,7 +1229,7 @@ Called when a player becomes or stops being a member of one of your game's membe
 
 A membership ends when:
 
-- the player ends it in My MemberCores, which they can do once its 30-day lock is over.
+- the player ends it in My MemberCores, which they can do once its 7-day lock is over.
 
 - their MemberCore plan ends. This can be an hour or more after their paid time is up.
 
@@ -1239,7 +1239,7 @@ A membership ends when:
 
 
 
-A membership doesn't end when you stop selling it, Bloxd takes it off sale, you unpublish your game or you can't sell. Members keep it. In the first three cases, or if Bloxd takes away your right to sell, they can end it straight away, before its 30-day lock is over.
+A membership doesn't end when you stop selling it, Bloxd takes it off sale, you unpublish your game or you can't sell. Members keep it. In the first three cases, or if Bloxd takes away your right to sell, they can end it straight away, before its 7-day lock is over.
 
 
 
@@ -1783,7 +1783,7 @@ onPurchasePromptClosed = (playerId, promptId, outcome) => {
 |-----------|------|-------------|
 | playerId | `PlayerId` | The player who was prompted |
 | promptId | `string` | The id the prompt method returned |
-| outcome | `CreatorPurchasePromptOutcome` | "purchased"; "declined" (closed it); "failed" (not charged, or refunded; a membership may still join); "unavailable" (not charged, or refunded: it went off sale or changed price, they're a member already, they were prompted too often, or your code no longer defines onPlayerProductPurchased or onPlayerMembershipChanged); "left" (left the game first) |
+| outcome | `CreatorPurchasePromptOutcome` | "purchased"; "declined" (closed it); "failed" (not charged, or refunded; a membership may still join); "unavailable" (not charged, or refunded: it went off sale or changed price, they're a member already, they were prompted too often, or your code stopped defining onPlayerProductPurchased before the purchase completed, or onPlayerMembershipChanged before they pressed Join); "left" (left the game first) |
 
 
 

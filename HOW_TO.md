@@ -687,7 +687,7 @@ loadSchematic("maps/arena.bloxdschem", [0, 64, 0])
 
 ## Monetise your game
 
-Monetisation is in beta and we're actively working on it.
+Monetisation is in beta and we're actively working on it. Your earnings build up now; payouts come later, based on what players paid.
 
 You can earn money from your Bloxd game. Earning money lets you spend more time making your game brilliant for all players. You can monetise a game once you meet the requirements.
 
@@ -697,7 +697,7 @@ You can earn money from your Bloxd game. Earning money lets you spend more time 
 - You're signed in with Google, Microsoft or Apple.
 - You have a creator rank, earned when a game you've published keeps players coming back.
 
-Once you meet them, press **Enable Monetisation** in the Monetise tab in Studio to start.
+Once you meet them, join from the **Monetise** tab in Studio to start. Until then, the selling methods below throw "This is not available".
 
 ### Test purchases
 
@@ -714,7 +714,7 @@ Sell items in your custom game for SuperGems:
 1. Add a product in your game's Monetise tab in Studio, giving it an ID for World Code such as `diamonds_10` and a price of 250 to 10,000 SuperGems. Bloxd reviews it before players can buy it.
 2. Give players what they buy in `onPlayerProductPurchased`, which is called once per purchase.
 3. Call `api.promptProductPurchase(playerId, productId)` when the player asks to buy: Bloxd shows them a purchase popup. `api.getProductInfo(productId)` gives its name and price in SuperGems for your own shop UI.
-4. Test it in your source world, approved or not. Players can buy it once Bloxd approves it and you publish the game in Studio.
+4. Test it in your source world while it awaits its first review or is on sale; a change you make to it shows there once Bloxd approves it. Players can buy it once Bloxd approves it and you publish the game in Studio.
 
 `onPurchasePromptClosed` tells you how every prompt ended: `purchased`, `declined`, `failed`, `unavailable` or `left` (they left the game first); a player keeps a charge only for `purchased`: any other is refunded. In a test purchase, `onPlayerProductPurchased`'s `isTest` is `true`. A running game sees a new product within a minute or two, and a change to an approved one once Bloxd approves it. If a prompt doesn't open while you're there, your Code Editor console says why.
 
@@ -727,6 +727,10 @@ Memberships give players perks for as long as they back your game with MemberCor
 3. Call `api.promptMembershipPurchase(playerId, membershipId)` to ask a player to join. `api.getMembershipInfo(membershipId)` gives its name and price in MemberCores.
 
 `api.getPlayerMemberships(playerId)` lists the memberships a player has. In a test join, `onPlayerMembershipChanged`'s `isTest` is `true`.
+
+### Shop icons
+
+Show SuperGems' or MemberCores' icon on a shop item with `image: "SuperGem"` or `image: "MemberCore"`, e.g. `api.createShopItem("VIP", "join", { image: "MemberCore", customTitle: "Join VIP" })`. An item given one while you can't sell shows no image, and your code's log says "This is not available".
 
 ### Diamond Shop
 
@@ -752,7 +756,7 @@ var VIP_SPEED_MULTIPLIER = 1.5
 /* --- Buttons --- */
 var BUY_BUTTON_ICON = "Diamond"
 var BUY_BUTTON_KEY = "KeyJ"
-var VIP_BUTTON_ICON = "crown"
+var VIP_BUTTON_ICON = "person-running"
 var VIP_BUTTON_KEY = "KeyK"
 
 /* --- Messages --- */
@@ -763,10 +767,9 @@ var MESSAGE_NOT_ON_SALE = "That isn't on sale right now."
 var MESSAGE_INVENTORY_FULL = "Free a slot in your inventory first."
 var MESSAGE_VIP_ON = "You're a VIP: you run faster!"
 var MESSAGE_VIP_OFF = "Your VIP membership has ended."
-var MESSAGE_ALREADY_VIP = "You're a VIP already."
 
 var ACCENT_COLOUR = "#66ccff"
-var GAME_VERSION = 5
+var GAME_VERSION = 7
 
 /* ===================== ADVANCED — EDIT WITH CARE ===================== */
 
@@ -842,7 +845,7 @@ function promptPurchase(pid) {
 	}
 	/* Bloxd shows the purchase popup. Its outcome arrives in onPurchasePromptClosed. */
 	if (api.promptProductPurchase(pid, PRODUCT_ID) === null) {
-		promptRefused(pid, api.getProductInfo(PRODUCT_ID))
+		promptRefused(pid, product)
 	}
 }
 
@@ -857,16 +860,8 @@ function giveDiamonds(pid) {
 
 /* ---------- VIP ---------- */
 
-function isVip(pid) {
-	return api.getPlayerMemberships(pid).includes(VIP_MEMBERSHIP_ID)
-}
-
 function promptVip(pid) {
-	if (isVip(pid)) {
-		api.sendMessage(pid, MESSAGE_ALREADY_VIP)
-		return
-	}
-	/* Bloxd shows the membership popup. Joining arrives in onPlayerMembershipChanged. */
+	/* Bloxd shows the membership popup, or a member that they are. Joining arrives in onPlayerMembershipChanged. */
 	if (api.promptMembershipPurchase(pid, VIP_MEMBERSHIP_ID) === null) {
 		promptRefused(pid, api.getMembershipInfo(VIP_MEMBERSHIP_ID))
 	}

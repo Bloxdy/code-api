@@ -2,9 +2,32 @@
 
 Here you can discover the latest changes to the API.
 
+### 24th December 2026
+- With [`inventoryItemsMoveable`](#clientOptions-inventoryItemsMoveable) set to `false`, players can no longer get items from the creative menu by dropping them out of it. [`onPlayerDropItem`](#callbacks-onPlayerDropItem) isn't called for those drops. They can still drop their own items; return `"preventDrop"` from it to stop that too.
+
+### 23rd December 2026
+- Melee crits now come from hitting a player who jumped: a player's melee hit on another player deals 1.25x damage while the target is in the air from their own jump, and the attacker isn't in the air from theirs. Jumping yourself stops you landing one. Being hit doesn't end a jump, so every hit on someone who jumped is a crit until they land. Someone in the air because they were hit, walked off a ledge or used a jump pad takes a normal hit, and so does someone moved mid-jump by an explosion or your World Code (`api.applyImpulse`, or an `api.setVelocity` that changes their rise or fall). A strong wind made with `api.applyImpulse` every tick ends every jump in it, so nobody there takes one of these crits. An item your World Code uses to launch its own user ends their jump too. The Critical Damage enchantment still adds on top.
+- Hits on mobs are no longer crits, so the Critical Damage enchantment does nothing on them unless you turn on falling crits, below.
+- Head hits are no longer melee crits, so [`api.applyMeleeHit`](#apiReference-applyMeleeHit) ignores `"Head"` when it picks crits. Guns keep their head damage.
+- `bodyPartHit` in [`onPlayerDamagingOtherPlayer`](#callbacks-onPlayerDamagingOtherPlayer) is what the attacker's game sent for a melee hit, no longer checked by the server, so don't base big rewards on a melee `"Head"`.
+- Added the [`fallingCritMultiplier`](#clientOptions-fallingCritMultiplier) client option, to make a player's melee hits crit while they are falling, on players and mobs, with Critical Damage on top. It is a damage multiplier from 0 to 10, and 0 (the default) means no falling crits. For the falling crit Bloxd had before 21st December, use `api.setClientOption(playerId, "fallingCritMultiplier", 1.35)`.
+- Melee knockback pushes along the attacker's aim again. Since 21st December, hitting someone behind you in third person pushed them away from you instead of towards you.
+- Hide and Seek has no crits for hitting a player who jumped. Your own worlds have them.
+- A world's shop can now hold 1,000 items instead of 120, with up to 300 in each category. A player's own items from [`api.createShopItemForPlayer`](#apiReference-createShopItemForPlayer) count together with the ones everyone has, and replacing one of those for a player no longer counts twice.
+
+### 22nd December 2026
+- Give players flight or the creative menu without the rest of creative mode, with two new client options, both off by default:
+  - [`canFly`](#clientOptions-canFly) lets a player fly and take no fall damage while it's on, e.g. as a reward: `api.setClientOption(playerId, "canFly", true)`. If you turn it off while they're in the air, that one landing doesn't hurt them.
+  - [`useCreativeInventory`](#clientOptions-useCreativeInventory) lets a player take any item from the creative menu for free and pick blocks. Blocks they place are used up, and breaking takes the normal time.
+- [`creative`](#clientOptions-creative) works as before: `true` turns on both, whatever they are set to, plus unlimited blocks and near-instant breaking. Set it to `false` to use the new options on their own, or together.
+
+### 21st December 2026
+- Melee crits come from head hits, not falling hits. A player's melee hit is now a critical hit only when it hits the target's head, and it deals 1.25x damage instead of 1.35x (the Critical Damage enchantment still adds on top). Hitting while falling is no longer a crit. The server checks the aim: a hit whose aim didn't pass through the target's head is a normal hit, and `onPlayerDamagingOtherPlayer` gets `null` as its `bodyPartHit`. [`api.applyMeleeHit`](#apiReference-applyMeleeHit) makes a player's hit a crit when `bodyPartHit` is `"Head"`, with no head check.
+
 ### 17th December 2026
 - Sell products in your custom game for SuperGems! Add one in your game's Monetise tab in Studio and call [`api.promptProductPurchase(playerId, productId)`](#apiReference-promptProductPurchase) to show the player a purchase popup. Give them what they bought in [`onPlayerProductPurchased`](#callbacks-onPlayerProductPurchased), and see how every prompt ended in [`onPurchasePromptClosed`](#callbacks-onPurchasePromptClosed). [`api.getProductInfo(productId)`](#apiReference-getProductInfo) gives a product's name and price. Test them straight away in the world you export your game from, where anyone who can edit its code buys as a test, nothing charged. Players can buy them in your published game once Bloxd approves them.
 - Sell memberships for MemberCores: perks players keep while they back your game. Call [`api.promptMembershipPurchase(playerId, membershipId)`](#apiReference-promptMembershipPurchase) to ask a player to join, give and take away perks in [`onPlayerMembershipChanged`](#callbacks-onPlayerMembershipChanged), list a player's memberships with [`api.getPlayerMemberships(playerId)`](#apiReference-getPlayerMemberships), and get a membership's name and price with [`api.getMembershipInfo(membershipId)`](#apiReference-getMembershipInfo). A test join in that world uses no MemberCores and ends the second time you leave.
+- Once you can sell, a shop item can show SuperGems' or MemberCores' icon: `image: "SuperGem"` or `image: "MemberCore"` in [`api.createShopItem`](#apiReference-createShopItem).
 - See the [Monetise your game how-to](#howTo-Monetise your game) for a complete example with a product and a membership.
 - [`colorInLobbyLeaderboard`](#entitySettings-colorInLobbyLeaderboard) takes a linear gradient as well as a colour, as a nametag's backgrounds do, e.g. `api.setTargetedPlayerSettingForEveryone(playerId, "colorInLobbyLeaderboard", { colours: ["black", "purple"] })`.
 

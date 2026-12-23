@@ -263,13 +263,21 @@ Apply an impulse to an entity
 ## applyMeleeHit
 Make it as if hittingEId hit hitEId
 
+
+
+A player's hit on another player who is in the air from their own jump is a critical hit (1.25x damage), unless the
+
+attacker is in the air from theirs. If the attacker's `fallingCritMultiplier` client option is above 0, their hits while
+
+falling are critical hits too, on players and mobs. No other hit is.
+
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | hittingEId | `LifeformId` |  |
 | hitEId | `LifeformId` |  |
 | dirFacing | `number[]` |  |
-| bodyPartHit | `LifeformBodyPart \| null` |  |
+| bodyPartHit | `LifeformBodyPart \| null` | The part hit |
 | overrides | ` { damage?: number \| null heldItemName?: string \| null horizontalKbMultiplier?: number verticalKbMultiplier?: number } ` |  |
 
 
@@ -878,6 +886,8 @@ If the shop item already exists then it will be replaced.
 
 If any per-player overrides exist under the same categoryKey and itemKey then they will be deleted.
 
+A world's shop can hold 1,000 items in 12 categories, with up to 300 items in each.
+
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -897,6 +907,10 @@ Create a new shop item for a specific player.
 Will create a new category if it does not exist.
 
 Will replace any overrides this player already has for the same item.
+
+A player's shop can hold 1,000 items, with up to 300 items in each category. The items everyone has count too.
+
+Replacing an existing item is always allowed.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -1932,7 +1946,7 @@ Returns if the current lobby the game is running in is special - e.g. a discord 
  
 
 ## getMembershipInfo
-Get one of your game's memberships by its ID, e.g. to show its price before prompting.
+Get one of your game's memberships by its ID, e.g. to show its price before prompting. Throws "This is not available" until you can sell: see Monetise your game in the docs.
 
 
 
@@ -1946,7 +1960,7 @@ if (info) {
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| membershipId | `string` | The membership's ID for World Code, from your game's Monetise tab in Studio |
+| membershipId | `string` | The membership's ID for World Code, from your game's Monetise tab in Studio: 1-32 of a-z, 0-9 and _, or it throws |
 
 
 
@@ -2293,7 +2307,7 @@ Get all the player ids.
  
 
 ## getPlayerMemberships
-Get the memberships of your game a player has.
+Get the memberships of your game a player has. Throws "This is not available" until you can sell: see Monetise your game in the docs.
 
 
 
@@ -2412,7 +2426,7 @@ Get position of a player / entity.
  
 
 ## getProductInfo
-Get one of your game's products by its ID, e.g. to show its price before prompting.
+Get one of your game's products by its ID, e.g. to show its price before prompting. Throws "This is not available" until you can sell: see Monetise your game in the docs.
 
 
 
@@ -2426,7 +2440,7 @@ if (info) {
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| productId | `string` | The product's ID for World Code, from your game's Monetise tab in Studio |
+| productId | `string` | The product's ID for World Code, from your game's Monetise tab in Studio: 1-32 of a-z, 0-9 and _, or it throws |
 
 
 
@@ -3334,7 +3348,7 @@ Can be queued.
  
 
 ## promptMembershipPurchase
-Ask a player to join one of your game's memberships with their MemberCores. Bloxd shows them a popup with the membership's name, icon and price in MemberCores; nothing changes unless they press Join. Give members their perks in onPlayerMembershipChanged, which also fires for each membership a player already has when they join, and when one ends while they are in your game. onPurchasePromptClosed tells you how every prompt ended. In the world you export your game from, joining is a test for players who can edit its code: it uses no MemberCores and ends the second time they leave, so they can check its perks come back when they rejoin.
+Ask a player to join one of your game's memberships with their MemberCores. Bloxd shows them a popup with the membership's name, icon and price in MemberCores; nothing changes unless they press Join. A player who is a member already sees that they are instead, with no Join; closing it ends the prompt "declined". Give members their perks in onPlayerMembershipChanged, which also fires for each membership a player already has when they join, and when one ends while they are in your game. onPurchasePromptClosed tells you how every prompt ended. In the world you export your game from, joining is a test for players who can edit its code: it uses no MemberCores and ends the second time they leave, so they can check its perks come back when they rejoin. Throws "This is not available" until you can sell: see Monetise your game in the docs.
 
 
 
@@ -3352,7 +3366,7 @@ api.promptMembershipPurchase(playerId, "vip")
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | playerId | `PlayerId` |  |
-| membershipId | `string` | The membership's ID for World Code, from your game's Monetise tab in Studio |
+| membershipId | `string` | The membership's ID for World Code, from your game's Monetise tab in Studio: 1-32 of a-z, 0-9 and _, or it throws |
 
 
 
@@ -3361,12 +3375,12 @@ api.promptMembershipPurchase(playerId, "vip")
 
  
 
-The prompt's id, or null if it couldn't open: the player already has a prompt open, was prompted 10 times in the last minute or is a member already, the membership isn't on sale (you can still join it as a test in the world you export your game from), you haven't defined onPlayerMembershipChanged, or it's a world that isn't exported yet or the player can't edit its code. Your Code Editor console says why, unless another prompt was open
+The prompt's id, or null if it couldn't open: there's no membership with that ID here (see api.getMembershipInfo), the player already has a prompt open or was prompted 10 times in the last minute, the membership isn't on sale (you can still join it as a test in the world you export your game from), you haven't defined onPlayerMembershipChanged or prompted from your code's top level, or it's a world that isn't exported yet or the player can't edit its code. Your Code Editor console says why, unless another prompt was open; in your published game it tells only you, while you're in it
 
  
 
 ## promptProductPurchase
-Ask a player to buy one of your game's products for SuperGems. Bloxd shows them a purchase popup with the product's name, icon and price; nothing is charged unless they press Buy. Give them the product in onPlayerProductPurchased. onPurchasePromptClosed tells you how every prompt ended. In the world you export your game from, purchases by players who can edit its code are tests: nothing is charged.
+Ask a player to buy one of your game's products for SuperGems. Bloxd shows them a purchase popup with the product's name, icon and price; nothing is charged unless they press Buy. Give them the product in onPlayerProductPurchased. onPurchasePromptClosed tells you how every prompt ended. In the world you export your game from, purchases by players who can edit its code are tests: nothing is charged. Throws "This is not available" until you can sell: see Monetise your game in the docs.
 
 
 
@@ -3384,7 +3398,7 @@ api.promptProductPurchase(playerId, "diamonds_10")
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | playerId | `PlayerId` |  |
-| productId | `string` | The product's ID for World Code, from your game's Monetise tab in Studio |
+| productId | `string` | The product's ID for World Code, from your game's Monetise tab in Studio: 1-32 of a-z, 0-9 and _, or it throws |
 
 
 
@@ -3393,7 +3407,7 @@ api.promptProductPurchase(playerId, "diamonds_10")
 
  
 
-The prompt's id, or null if it couldn't open: the player already has a prompt open or was prompted 10 times in the last minute, the product isn't on sale (you can still buy it as a test in the world you export your game from), you haven't defined onPlayerProductPurchased, or it's a world that isn't exported yet or the player can't edit its code. Your Code Editor console says why, unless another prompt was open
+The prompt's id, or null if it couldn't open: there's no product with that ID here (see api.getProductInfo), the player already has a prompt open or was prompted 10 times in the last minute, the product isn't on sale (you can still buy it as a test in the world you export your game from), you haven't defined onPlayerProductPurchased or prompted from your code's top level, or it's a world that isn't exported yet or the player can't edit its code. Your Code Editor console says why, unless another prompt was open; in your published game it tells only you, while you're in it
 
  
 

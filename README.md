@@ -191,7 +191,7 @@ type EarthSkyBox = {
 }
 
 type ShopItem = {
-    image: string
+    image: string // An item, block or in-game icon name, a Font Awesome icon name or a game texture (.png or .jpg); "SuperGem" or "MemberCore" where you can sell (see Monetise your game)
     cost?: number
     currency?: string
     amount?: number // Display amount shown on the shop tile image (0 and 1 are not displayed)

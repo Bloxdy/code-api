@@ -1,4 +1,4 @@
-# Block Names (1592 blocks)
+# Block Names (1641 blocks)
 #
 # Each block name listed below is the ROOT block - use it exactly as shown (no suffix).
 # Some blocks also have meta variants, indicated by codes in brackets.
@@ -1619,3 +1619,52 @@ Dash Lane Line 44
 Dash Centre Line 44
 One Way Glass [R]
 River Water
+Glass Pane
+Black Glass Pane
+Blue Glass Pane
+Brown Glass Pane
+Cyan Glass Pane
+Gray Glass Pane
+Light Gray Glass Pane
+Green Glass Pane
+Light Blue Glass Pane
+Lime Glass Pane
+Magenta Glass Pane
+Orange Glass Pane
+Pink Glass Pane
+Purple Glass Pane
+Red Glass Pane
+White Glass Pane
+Yellow Glass Pane
+Patterned Black Glass Pane
+Patterned Blue Glass Pane
+Patterned Brown Glass Pane
+Patterned Cyan Glass Pane
+Patterned Gray Glass Pane
+Patterned Light Gray Glass Pane
+Patterned Green Glass Pane
+Patterned Light Blue Glass Pane
+Patterned Lime Glass Pane
+Patterned Magenta Glass Pane
+Patterned Orange Glass Pane
+Patterned Pink Glass Pane
+Patterned Purple Glass Pane
+Patterned Red Glass Pane
+Patterned White Glass Pane
+Patterned Yellow Glass Pane
+Green One Way Glass [R]
+White One Way Glass [R]
+Light Gray One Way Glass [R]
+Gray One Way Glass [R]
+Black One Way Glass [R]
+Brown One Way Glass [R]
+Red One Way Glass [R]
+Orange One Way Glass [R]
+Yellow One Way Glass [R]
+Lime One Way Glass [R]
+Cyan One Way Glass [R]
+Light Blue One Way Glass [R]
+Blue One Way Glass [R]
+Purple One Way Glass [R]
+Magenta One Way Glass [R]
+Pink One Way Glass [R]
