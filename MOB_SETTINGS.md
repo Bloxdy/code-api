@@ -864,7 +864,7 @@ getMobAiState(mobId)
  * @param {MobId} mobId
  * @param {TState} state
  * @param {MobAiStateParams<TState>} params
- * @param {MobAiStateOptions} [opts] - hold: never time out, ignore nearby players and don't fight back when hit. The mob still leaves the state if its target leaves the game or turns invisible, or if it is tamed.
+ * @param {MobAiStateOptions} [opts] - hold: never time out, ignore nearby players and don't fight back when hit. If its target leaves the game, or turns invisible while chased or watched, the mob goes idle and its AI takes over again. Taming it also ends the hold.
  * @returns {void}
  */
 setMobAiState(mobId, state, params, opts)

@@ -1131,6 +1131,46 @@ Called when a player joins the lobby. A player shown an ad as they join holds th
 
 
 
+## onPlayerJoinProductRefund
+Called when a player joins your game after some of their purchases of your products were refunded: take back what they bought here. When a store refunds or charges back money paid for SuperGems, Bloxd takes those SuperGems back. If the player has too few left, purchases they made with SuperGems, in your game or others, are refunded to cover them. You aren't paid for a refunded purchase. It's called only while you're in monetisation (joined from Studio's Monetise tab): refunds wait until then.
+
+
+
+Players can buy a product more than once, so `productIds` has one entry per refunded purchase: a product bought twice and refunded twice is in it twice. It is called after `onPlayerJoin` and the player's `onPlayerMembershipChanged` calls.
+
+
+
+Each refund is normally passed once, after this returns without throwing or running out of time. If it throws, runs out of time or isn't defined, or that join's `onPlayerJoin` threw or ran out of time, the same refunds come again at the player's next join, or when your code restarts while they're in your game. A refund made while the player is in your game comes at their next join. Rarely, such as when a server restarts just then, the same refund comes twice. Test purchases and memberships are never refunded here.
+
+
+
+```js
+onPlayerJoinProductRefund = (playerId, productIds) => {
+  for (const productId of productIds) {
+    if (productId === "diamonds_10") {
+      // They may have used some already: take back what is left, up to 10
+      const held = api.getInventoryItemAmount(playerId, "Diamond")
+      api.removeItemName(playerId, "Diamond", Math.min(held, 10))
+    }
+  }
+}
+```
+
+
+
+### Parameters:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| playerId | `PlayerId` | The player whose purchases were refunded |
+| productIds | `string[]` | The product's ID for World Code, once for each refunded purchase, oldest refund first |
+
+
+
+
+
+
+
+
 ## onPlayerJump
 Called when a player jumps
 

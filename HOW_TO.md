@@ -693,7 +693,6 @@ You can earn money from your Bloxd game. Earning money lets you spend more time 
 
 ### Requirements
 
-- For now, while monetisation is in beta, you need an invite to get access.
 - You're signed in with Google, Microsoft or Apple.
 - You have a creator rank, earned when a game you've published keeps players coming back.
 
@@ -713,10 +712,30 @@ Sell items in your custom game for SuperGems:
 
 1. Add a product in your game's Monetise tab in Studio, giving it an ID for World Code such as `diamonds_10` and a price of 250 to 10,000 SuperGems. Bloxd reviews it before players can buy it.
 2. Give players what they buy in `onPlayerProductPurchased`, which is called once per purchase.
-3. Call `api.promptProductPurchase(playerId, productId)` when the player asks to buy: Bloxd shows them a purchase popup. `api.getProductInfo(productId)` gives its name and price in SuperGems for your own shop UI.
+3. Call `api.promptProductPurchase(playerId, productId)` when the player asks to buy: Bloxd shows them a purchase popup. `api.getProductInfo(productId)` gives its name and price in SuperGems for your own shop UI. Players can buy a product more than once, so if they should only own yours once, save that they have it and check that before you prompt them.
 4. Test it in your source world while it awaits its first review or is on sale; a change you make to it shows there once Bloxd approves it. Players can buy it once Bloxd approves it and you publish the game in Studio.
 
 `onPurchasePromptClosed` tells you how every prompt ended: `purchased`, `declined`, `failed`, `unavailable` or `left` (they left the game first); a player keeps a charge only for `purchased`: any other is refunded. In a test purchase, `onPlayerProductPurchased`'s `isTest` is `true`. A running game sees a new product within a minute or two, and a change to an approved one once Bloxd approves it. If a prompt doesn't open while you're there, your Code Editor console says why.
+
+Players can buy a product as many times as they like.
+
+### Refunded purchases
+
+If a store refunds or charges back money paid for SuperGems, Bloxd takes those SuperGems back. If the player has too few left, purchases they made with SuperGems, in your game or others, are refunded to cover them. You aren't paid for them. The next time the player joins, `onPlayerJoinProductRefund` gets the ID of each refunded purchase's product, after `onPlayerJoin`: take back what they bought. A product bought and refunded twice is in the list twice. It's called only while you're in monetisation: refunds wait until then.
+
+```js
+onPlayerJoinProductRefund = (playerId, productIds) => {
+  for (const productId of productIds) {
+    if (productId === "diamonds_10") {
+      // They may have used some already: take back what is left, up to 10
+      const held = api.getInventoryItemAmount(playerId, "Diamond")
+      api.removeItemName(playerId, "Diamond", Math.min(held, 10))
+    }
+  }
+}
+```
+
+Each refund normally comes once, after your callback returns without an error. If it or that join's `onPlayerJoin` throws or runs out of time, or your code doesn't define it yet, the same refunds come at the player's next join. Rarely, such as when a server restarts just then, the same refund comes twice.
 
 ### Sell memberships
 
@@ -734,7 +753,7 @@ Show SuperGems' or MemberCores' icon on a shop item with `image: "SuperGem"` or 
 
 ### Diamond Shop
 
-A Buy button (or J) sells 10 Diamonds, and a Join VIP button (or K) sells a VIP membership whose members run faster.
+A Buy button (or J) sells 10 Diamonds, and a Join VIP button (or K) sells a VIP membership whose members run faster. A refunded purchase's Diamonds are taken back when its player next joins.
 
 ```js
 /* DIAMOND SHOP — sells Diamonds for SuperGems and a VIP membership for MemberCores (World Code).
@@ -767,9 +786,10 @@ var MESSAGE_NOT_ON_SALE = "That isn't on sale right now."
 var MESSAGE_INVENTORY_FULL = "Free a slot in your inventory first."
 var MESSAGE_VIP_ON = "You're a VIP: you run faster!"
 var MESSAGE_VIP_OFF = "Your VIP membership has ended."
+var MESSAGE_REFUNDED = "Your SuperGems were refunded, so Diamonds you bought with them were taken back."
 
 var ACCENT_COLOUR = "#66ccff"
-var GAME_VERSION = 7
+var GAME_VERSION = 8
 
 /* ===================== ADVANCED — EDIT WITH CARE ===================== */
 
@@ -901,6 +921,22 @@ onPlayerProductPurchased = (pid, productId) => {
 	giveDiamonds(pid)
 	api.sendMessage(pid, MESSAGE_THANKS, { color: ACCENT_COLOUR })
 	api.playSound(pid, "levelup", 0.6, 1)
+}
+
+/* After onPlayerJoin, once for every purchase refunded since (a product bought and refunded twice comes twice):
+   take back what is left of what was bought. */
+onPlayerJoinProductRefund = (pid, productIds) => {
+	var taken = 0
+	for (var i = 0; i < productIds.length; i++) {
+		if (productIds[i] === PRODUCT_ID) {
+			var amount = Math.min(api.getInventoryItemAmount(pid, ITEM_NAME), ITEM_AMOUNT)
+			api.removeItemName(pid, ITEM_NAME, amount)
+			taken += amount
+		}
+	}
+	if (taken > 0) {
+		api.sendMessage(pid, MESSAGE_REFUNDED)
+	}
 }
 
 /* After onPlayerJoin for each membership a player has, when they join one, and when one ends:

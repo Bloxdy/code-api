@@ -3,6 +3,7 @@
 Here you can discover the latest changes to the API.
 
 ### 24th December 2026
+- Take back refunded purchases with [`onPlayerJoinProductRefund`](#callbacks-onPlayerJoinProductRefund). When Bloxd takes back a player's SuperGems after a store refund or chargeback and that undoes their purchases of your products, it is called the next time they join your game, with each refunded purchase's product ID. See [Refunded purchases](#howTo-Monetise your game).
 - With [`inventoryItemsMoveable`](#clientOptions-inventoryItemsMoveable) set to `false`, players can no longer get items from the creative menu by dropping them out of it. [`onPlayerDropItem`](#callbacks-onPlayerDropItem) isn't called for those drops. They can still drop their own items; return `"preventDrop"` from it to stop that too.
 
 ### 23rd December 2026
@@ -61,7 +62,7 @@ Here you can discover the latest changes to the API.
 
 ### 26th October 2026
 - Added the [`lockHeadToBody`](#entitySettings-lockHeadToBody) entity setting. Set it on a mob, player or Person mesh entity to make it turn as one piece, so [`api.setEntityRotation`](#apiReference-setEntityRotation) sets where its whole body faces rather than turning its head first, e.g. `api.setTargetedPlayerSettingForEveryone(eId, "lockHeadToBody", true)`.
-- [`api.setMobAiState`](#apiReference-setMobAiState) takes an optional `{ hold: true }` to keep a mob in the state you set until you set another one: it won't time out, react to nearby players or fight back when hit. It still leaves the state if its target leaves the game or turns invisible, or if it is tamed. For example, `api.setMobAiState(mobId, "watching", { targetId: playerId }, { hold: true })` keeps a mob watching a player.
+- [`api.setMobAiState`](#apiReference-setMobAiState) takes an optional `{ hold: true }` to keep a mob in the state you set until you set another one: it won't time out, react to nearby players or fight back when hit. It still leaves the state if its target leaves the game, if its target turns invisible while chased or watched, or if it is tamed. For example, `api.setMobAiState(mobId, "watching", { targetId: playerId }, { hold: true })` keeps a mob watching a player.
 
 ### 23rd October 2026
 - Added the `@plugins/dialogue` plugin, whose `sayDialogue` shows a player a line for a while, 6 seconds by default, and `clearDialogue` hides it early. See the [dialogue how-to](#howTo-Dialogue) for examples.
