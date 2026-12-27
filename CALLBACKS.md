@@ -1136,7 +1136,7 @@ Called when a player joins your game after some of their purchases of your produ
 
 
 
-Players can buy a product more than once, so `productIds` has one entry per refunded purchase: a product bought twice and refunded twice is in it twice. It is called after `onPlayerJoin` and the player's `onPlayerMembershipChanged` calls.
+Players can buy a product more than once, so `productIds` has one entry per refunded purchase: a product bought twice and refunded twice is in it twice. It is called shortly after `onPlayerJoin` and the player's `onPlayerMembershipChanged` calls; other callbacks for the player, a purchase's included, may run first.
 
 
 

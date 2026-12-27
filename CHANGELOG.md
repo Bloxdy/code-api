@@ -2,6 +2,10 @@
 
 Here you can discover the latest changes to the API.
 
+### 27th December 2026
+- A mob with `warpTargetSpecialAttackInfo`, such as the Draugr Warper, now only pulls its target to a spot with no solid block between it and the mob (glass and leaves count as solid). It no longer drops players on the far side of a wall from itself, so a mob inside a closed arena can't put them outside it. A mob outside still pulls players out of shelter to its own side.
+- Arrows, bullets and other throwables no longer hit a player or mob through a block or glass pane, including ones you throw with [`api.attemptCreateThrowable`](#apiReference-attemptCreateThrowable). Their explosions still reach through blocks.
+
 ### 24th December 2026
 - Take back refunded purchases with [`onPlayerJoinProductRefund`](#callbacks-onPlayerJoinProductRefund). When Bloxd takes back a player's SuperGems after a store refund or chargeback and that undoes their purchases of your products, it is called the next time they join your game, with each refunded purchase's product ID. See [Refunded purchases](#howTo-Monetise your game).
 - With [`inventoryItemsMoveable`](#clientOptions-inventoryItemsMoveable) set to `false`, players can no longer get items from the creative menu by dropping them out of it. [`onPlayerDropItem`](#callbacks-onPlayerDropItem) isn't called for those drops. They can still drop their own items; return `"preventDrop"` from it to stop that too.
@@ -14,7 +18,7 @@ Here you can discover the latest changes to the API.
 - Added the [`fallingCritMultiplier`](#clientOptions-fallingCritMultiplier) client option, to make a player's melee hits crit while they are falling, on players and mobs, with Critical Damage on top. It is a damage multiplier from 0 to 10, and 0 (the default) means no falling crits. For the falling crit Bloxd had before 21st December, use `api.setClientOption(playerId, "fallingCritMultiplier", 1.35)`.
 - Melee knockback pushes along the attacker's aim again. Since 21st December, hitting someone behind you in third person pushed them away from you instead of towards you.
 - Hide and Seek has no crits for hitting a player who jumped. Your own worlds have them.
-- A world's shop can now hold 1,000 items instead of 120, with up to 300 in each category. A player's own items from [`api.createShopItemForPlayer`](#apiReference-createShopItemForPlayer) count together with the ones everyone has, and replacing one of those for a player no longer counts twice.
+- A world's shop can now hold 1,000 items instead of 120, with up to 300 in each category. Creating an item for one player with [`api.createShopItemForPlayer`](#apiReference-createShopItemForPlayer) counts the items everyone has too, but items you create for everyone later can still take that player past these limits. Replacing one of everyone's items for a player no longer counts twice.
 
 ### 22nd December 2026
 - Give players flight or the creative menu without the rest of creative mode, with two new client options, both off by default:

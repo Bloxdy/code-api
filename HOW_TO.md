@@ -721,7 +721,7 @@ Players can buy a product as many times as they like.
 
 ### Refunded purchases
 
-If a store refunds or charges back money paid for SuperGems, Bloxd takes those SuperGems back. If the player has too few left, purchases they made with SuperGems, in your game or others, are refunded to cover them. You aren't paid for them. The next time the player joins, `onPlayerJoinProductRefund` gets the ID of each refunded purchase's product, after `onPlayerJoin`: take back what they bought. A product bought and refunded twice is in the list twice. It's called only while you're in monetisation: refunds wait until then.
+If a store refunds or charges back money paid for SuperGems, Bloxd takes those SuperGems back. If the player has too few left, purchases they made with SuperGems, in your game or others, are refunded to cover them. You aren't paid for them. The next time the player joins, `onPlayerJoinProductRefund` gets the ID of each refunded purchase's product, shortly after `onPlayerJoin` (other callbacks may run first): take back what they bought. A product bought and refunded twice is in the list twice. It's called only while you're in monetisation: refunds wait until then.
 
 ```js
 onPlayerJoinProductRefund = (playerId, productIds) => {

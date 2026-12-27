@@ -246,6 +246,8 @@ It doesn't run if the lifeform despawns or leaves first, if the game resets, onc
 ## applyImpulse
 Apply an impulse to an entity
 
+Throws an error if the entity doesn't have a physics body
+
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -886,7 +888,7 @@ If the shop item already exists then it will be replaced.
 
 If any per-player overrides exist under the same categoryKey and itemKey then they will be deleted.
 
-A world's shop can hold 1,000 items in 12 categories, with up to 300 items in each.
+A world's shop can hold 1,000 items in 12 categories, with up to 300 items in each. Items created for one player don't count.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -908,7 +910,9 @@ Will create a new category if it does not exist.
 
 Will replace any overrides this player already has for the same item.
 
-A player's shop can hold 1,000 items, with up to 300 items in each category. The items everyone has count too.
+Throws an error if the player's shop already has 1,000 items, or 300 in the category, counting the items everyone has. The limit of 12 categories applies too.
+
+Items you create later with createShopItem can take a player past these limits.
 
 Replacing an existing item is always allowed.
 
@@ -1613,7 +1617,7 @@ Get the entities in the rect between [minX, minY, minZ] and [maxX, maxY, maxZ]
  
 
 ## getEntityName
-Get the in game name of an entity: a player's name, or "" for a mob nobody named. Use getEntityType for what kind of mob it is.
+Get the in game name of an entity: a player's name, or "" for a mob nobody named or a dropped item. Use getEntityType for what kind of mob it is, or getItemDropName for which item.
 
 ### Parameters:
 | Parameter | Type | Description |
@@ -4378,14 +4382,14 @@ includeNewJoiners=true means that the player will have the setting applied to ne
  
 
 ## setHealth
-Set the current health of an entity.
+Set the current health of a lifeform (a player or mob).
 
 If you want to set their health to more than their current max health, the optional increaseMaxHealthIfNeeded must be true.
 
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| entityId | `EntityId` |  |
+| lifeformId | `LifeformId` |  |
 | newHealth | `number \| null` | Can be null to make the player not have health |
 | whoDidDamage | ` LifeformId \| { lifeformId: LifeformId; withItem: string } ` | Optional |
 | increaseMaxHealthIfNeeded | `boolean` | Optional |
@@ -4921,6 +4925,8 @@ The rider's body is at most 25 blocks wide and 90 tall: a larger `width` or `hei
 
 ## setVelocity
 Set the velocity of an entity
+
+Throws an error if the entity doesn't have a physics body
 
 ### Parameters:
 | Parameter | Type | Description |
