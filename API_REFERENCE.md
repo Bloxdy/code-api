@@ -85,6 +85,7 @@ onUiRequestResponded = (playerId, uiRequestId, response) => {
 | playerId | `PlayerId` | The ID of the player to add the request to. |
 | parameters | `UiRequestClientParameters` | The parameters of the request. |
 | timeoutAfterMs | `number` | The timeout after which the request will be automatically deleted. A response will not be given and onUiRequestResponded will not be called. |
+| fromPlayerId | `PlayerId` | The player the request is from, if any: it is silently not shown to a player who blocked or ignored them, or whom they blocked. |
 
 
 
@@ -123,6 +124,7 @@ onUiRequestResponded = (playerId, uiRequestId, response) => {
 |-----------|------|-------------|
 | playerId | `PlayerId` | The ID of the player to add the request to. |
 | requestText | `string` | The text of the request. |
+| fromPlayerId | `PlayerId` | The player the request is from, if any: it is silently not shown to a player who blocked or ignored them, or whom they blocked. |
 
 
 
@@ -1617,7 +1619,7 @@ Get the entities in the rect between [minX, minY, minZ] and [maxX, maxY, maxZ]
  
 
 ## getEntityName
-Get the in game name of an entity: a player's name, or "" for a mob nobody named or a dropped item. Use getEntityType for what kind of mob it is, or getItemDropName for which item.
+Get the in game name of an entity: a player's name, or "" for one without a name tag, such as a mob nobody named or a dropped item. Use getEntityType for what kind of mob it is, or getItemDropName for which item. When World Code gets "", an error tells those who can edit it which call to use, once per lobby for dropped items and once for the rest.
 
 ### Parameters:
 | Parameter | Type | Description |

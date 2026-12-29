@@ -2,6 +2,9 @@
 
 Here you can discover the latest changes to the API.
 
+### 29th December 2026
+- [`onPlayerAttemptAltAction`](#callbacks-onPlayerAttemptAltAction) is now called for crafting stations (Workbench, Furnace, Artisan Bench, Potion Table, Salvaging Table and Enchanting Tables) and for Iron Chests, as it already was for chests. Return `"preventAction"` to stop a player using one: its screen closes again a moment after it opens. If your game returns `"preventAction"` for every block, these no longer open there, so return nothing for the ones you want to keep.
+
 ### 27th December 2026
 - A mob with `warpTargetSpecialAttackInfo`, such as the Draugr Warper, now only pulls its target to a spot with no solid block between it and the mob (glass and leaves count as solid). It no longer drops players on the far side of a wall from itself, so a mob inside a closed arena can't put them outside it. A mob outside still pulls players out of shelter to its own side.
 - Arrows, bullets and other throwables no longer hit a player or mob through a block or glass pane, including ones you throw with [`api.attemptCreateThrowable`](#apiReference-attemptCreateThrowable). Their explosions still reach through blocks.

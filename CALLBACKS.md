@@ -498,6 +498,12 @@ but this may not work as well for certain actions which the game client predicts
 
 test it to see if it works for your use case, feel free to report any broken ones.
 
+Crafting stations (Workbench, Furnace, Artisan Bench, Potion Table, Salvaging Table, Enchanting Tables) and the Iron Chest's
+
+passkey screen open on the player's device straight away, so preventing one closes it again a moment later.
+
+To stop players sleeping in beds, return "preventAction" when `block` is a bed; that also stops them setting their respawn point with it.
+
 ### Parameters:
 | Parameter | Type | Description |
 |-----------|------|-------------|
