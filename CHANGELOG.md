@@ -2,6 +2,9 @@
 
 Here you can discover the latest changes to the API.
 
+### 30th December 2026
+- When you hide a player from others by setting [`canSee`](#entitySettings-canSee) to `false`, their [`multilineTextBox`](#entitySettings-multilineTextBox) text now hides too, as their nametag does. They still see their own text. If you hide a player this way to swap them for a disguise, such as a mesh entity, set `multilineTextBox` on the disguise instead.
+
 ### 29th December 2026
 - [`onPlayerAttemptAltAction`](#callbacks-onPlayerAttemptAltAction) is now called for crafting stations (Workbench, Furnace, Artisan Bench, Potion Table, Salvaging Table and Enchanting Tables) and for Iron Chests, as it already was for chests. Return `"preventAction"` to stop a player using one: its screen closes again a moment after it opens. If your game returns `"preventAction"` for every block, these no longer open there, so return nothing for the ones you want to keep.
 
