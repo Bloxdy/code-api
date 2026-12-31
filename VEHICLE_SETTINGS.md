@@ -283,7 +283,8 @@ api.setVehicleSetting(carId, "canAutoStep", false)
 
 Named as the block followed by the setting: `"IceCanAutoStep"`, `"Red ConcreteCanAutoStep"`.
 
-Overrides `canAutoStep` for particular blocks, by block name. Unlisted blocks use `canAutoStep`.
+Overrides `canAutoStep` for particular blocks, by block name. A name also covers the block's
+variants (upside down, open, lit), unless a variant's full name has a value. Unlisted blocks use `canAutoStep`.
 
 ```js
 // A boat that rides up onto ice, but nothing else
@@ -623,7 +624,8 @@ Named as the block followed by the setting: `"IceSpeedMultiplier"`, `"Red Concre
 
 Extra speed multipliers for the block underfoot, by block name. Solid ground only, and stacks with
 `speedMultiplier` and the land/fluid/air multiplier. When several listed blocks are underfoot, the
-value furthest from `1` wins.
+value furthest from `1` wins. A name also covers the block's variants (upside down, open, lit),
+unless a variant's full name has a value.
 
 ```js
 // A car that crawls through snow and flies down stone roads
